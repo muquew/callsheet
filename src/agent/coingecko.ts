@@ -116,9 +116,12 @@ export class CoinGeckoClient {
     if (wait > 0) await new Promise((r) => setTimeout(r, wait));
     this.lastCallAt = Date.now();
     this.callsMade++;
-    const res = await fetch(this.base() + path, { headers: this.headers() });
-    if (res.status === 429) throw new Error("rate limited (429)");
-    if (!res.ok) throw new Error(`CoinGecko ${path} -> HTTP ${res.status}`);
+    const res = await fetch(this.base() + path, { headers: this.headers(), signal: AbortSignal.timeout(20_000) });
+    if (!res.ok) {
+      const err = new Error(`CoinGecko ${path} -> HTTP ${res.status}`) as Error & { status?: number };
+      err.status = res.status;
+      throw err;
+    }
     return res.json();
   }
 
@@ -143,8 +146,11 @@ export class CoinGeckoClient {
       );
       const included = new Map<string, any>((json.included ?? []).map((i: any) => [i.id, i]));
       return json.data ? mapPool(json.data, included) : null;
-    } catch {
-      return null; // pool gone / delisted counts as dead at grading time
+    } catch (err) {
+      // Only a 404 means the pool is gone. Rate limits / network errors must
+      // propagate so callers retry later instead of grading a token dead.
+      if ((err as { status?: number }).status === 404) return null;
+      throw err;
     }
   }
 

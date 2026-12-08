@@ -1,0 +1,6 @@
+[Unit]
+Description=Callsheet agent health check (restart on stale snapshot)
+
+[Service]
+Type=oneshot
+ExecStart=/home/hatch/workspace/goals/ugig-net-agent/hidden_files/long-tail-agent/ops/health-check.sh

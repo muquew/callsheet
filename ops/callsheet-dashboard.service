@@ -1,0 +1,15 @@
+[Unit]
+Description=Callsheet dashboard (static, localhost)
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/home/hatch/workspace/goals/ugig-net-agent/hidden_files/long-tail-agent
+Environment=PORT=4173
+Environment=HOST=127.0.0.1
+ExecStart=/home/hatch/workspace/goals/ugig-net-agent/hidden_files/long-tail-agent/node_modules/.bin/tsx src/agent/serve.ts
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

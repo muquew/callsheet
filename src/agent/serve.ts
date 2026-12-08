@@ -42,4 +42,5 @@ createServer(async (req, res) => {
     res.writeHead(404, { "content-type": "text/plain" });
     res.end("not found");
   }
-}).listen(PORT, () => console.log(`Callsheet dashboard at http://localhost:${PORT}`));
+}).listen(PORT, process.env.HOST ?? "127.0.0.1", () =>
+  console.log(`Callsheet dashboard at http://localhost:${PORT}`));

@@ -1,0 +1,19 @@
+[Unit]
+Description=Callsheet agent (Solana long-tail launch calls + self-grading)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/home/hatch/workspace/goals/ugig-net-agent/hidden_files/long-tail-agent
+Environment=POLL_SECONDS=60
+Environment=NODE_ENV=production
+EnvironmentFile=-/home/hatch/workspace/goals/ugig-net-agent/hidden_files/long-tail-agent/.env
+ExecStart=/home/hatch/workspace/goals/ugig-net-agent/hidden_files/long-tail-agent/node_modules/.bin/tsx src/agent/main.ts
+Restart=always
+RestartSec=10
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

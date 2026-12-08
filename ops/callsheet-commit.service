@@ -1,0 +1,6 @@
+[Unit]
+Description=Commit Callsheet decision-log growth
+
+[Service]
+Type=oneshot
+ExecStart=/home/hatch/workspace/goals/ugig-net-agent/hidden_files/long-tail-agent/ops/commit-log.sh

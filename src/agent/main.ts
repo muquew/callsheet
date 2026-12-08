@@ -1,4 +1,4 @@
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { CoinGeckoClient, configFromEnv } from "./coingecko.js";
@@ -32,18 +32,30 @@ interface AgentState {
   polls: number;
   lastPollAt: string | null;
   seenPools: string[];
+  seenTotal: number; // monotonic; seenPools is a capped dedupe set
   gatedOut: Record<string, number>;
   tracked: Record<string, Tracked>;
 }
 
 function loadState(): AgentState {
   if (existsSync(STATE)) {
-    try { return JSON.parse(readFileSync(STATE, "utf8")); } catch { /* fall through */ }
+    try {
+      const s = JSON.parse(readFileSync(STATE, "utf8"));
+      s.seenTotal = s.seenTotal ?? s.seenPools?.length ?? 0;
+      return s;
+    } catch { /* fall through */ }
   }
   return {
     startedAt: new Date().toISOString(), polls: 0, lastPollAt: null,
-    seenPools: [], gatedOut: {}, tracked: {},
+    seenPools: [], seenTotal: 0, gatedOut: {}, tracked: {},
   };
+}
+
+/** Write via temp file + rename so a kill mid-write cannot corrupt state. */
+function writeAtomic(path: string, content: string): void {
+  const tmp = path + ".tmp";
+  writeFileSync(tmp, content);
+  renameSync(tmp, path);
 }
 
 const ageMin = (pool: PoolSnapshot, now = Date.now()) =>
@@ -113,14 +125,14 @@ async function cycle(
   const inFeed = new Set<string>();
   for (const pool of fresh) {
     inFeed.add(pool.pool);
-    if (!seen.has(pool.pool)) { seen.add(pool.pool); }
+    if (!seen.has(pool.pool)) { seen.add(pool.pool); state.seenTotal++; }
     const t = state.tracked[pool.pool];
     if (t) {
       t.pool = pool;
       t.lastSeenAt = now.toISOString();
       if (pool.priceUsd !== null) {
         t.priceHistory.push({ ts: now.toISOString(), priceUsd: pool.priceUsd });
-        if (t.priceHistory.length > 240) t.priceHistory.shift();
+        if (t.priceHistory.length > 90) t.priceHistory.shift();
       }
     } else if (ageMin(pool) <= GATES.maxAgeMin) {
       state.tracked[pool.pool] = {
@@ -132,21 +144,45 @@ async function cycle(
   }
   state.seenPools = [...seen].slice(-50_000);
 
-  // 2. Refresh tracked pools that fell out of the feed but are near/past gate age
-  //    (bounded per cycle; keyless mode refreshes far fewer).
-  const refreshBudget = cg.hasKey ? 25 : 2;
+  // 2. Refresh tracked pools that fell out of the feed. Keyless budget is
+  //    bounded by the mirror's ~10 calls/min (1 discovery + refreshes +
+  //    rechecks). Prioritize pools whose last figures are within half the
+  //    gates (plausible survivors), oldest first so none expires unchecked.
+  const refreshBudget = cg.hasKey ? 25 : 6;
+  const plausible = (p: PoolSnapshot) =>
+    GATES.quoteAllowlist.has(p.quoteSymbol.toUpperCase()) &&
+    ((p.reserveUsd !== null && p.reserveUsd >= GATES.minReserveUsd / 2) ||
+      (p.reserveUsd === null && (p.fdvUsd ?? 0) >= GATES.bondingCurveMinFdvUsd / 2)) &&
+    p.txns.h1.uniqueTraders >= GATES.minUniqueTradersH1 / 2 &&
+    p.volumeUsd.h1 >= GATES.minVolumeH1 / 2;
+  const candidates = Object.values(state.tracked)
+    .filter((t) =>
+      !inFeed.has(t.pool.pool) && t.calledSeq === null &&
+      ageMin(t.pool) >= GATES.minAgeMin - 0.5 && ageMin(t.pool) <= GATES.maxAgeMin &&
+      plausible(t.pool))
+    .sort((a, b) => ageMin(b.pool) - ageMin(a.pool));
   let refreshed = 0;
-  for (const t of Object.values(state.tracked)) {
+  for (const t of candidates) {
     if (refreshed >= refreshBudget) break;
-    if (inFeed.has(t.pool.pool) || t.calledSeq !== null) continue;
-    if (ageMin(t.pool) < GATES.minAgeMin - 1) continue;
-    const updated = await cg.poolByAddress(t.pool.pool);
     refreshed++;
+    let updated: PoolSnapshot | null;
+    try {
+      updated = await cg.poolByAddress(t.pool.pool);
+    } catch (err) {
+      console.error("[refresh error]", err instanceof Error ? err.message : err);
+      break; // rate limited / network: stop refreshing this cycle
+    }
     if (updated) {
       t.pool = updated;
       t.lastSeenAt = now.toISOString();
-      if (updated.priceUsd !== null)
+      if (updated.priceUsd !== null) {
         t.priceHistory.push({ ts: now.toISOString(), priceUsd: updated.priceUsd });
+        if (t.priceHistory.length > 90) t.priceHistory.shift();
+      }
+    } else {
+      // Pool gone before any call: count it and stop tracking.
+      state.gatedOut["expired"] = (state.gatedOut["expired"] ?? 0) + 1;
+      delete state.tracked[t.pool.pool];
     }
   }
 
@@ -155,7 +191,9 @@ async function cycle(
     const age = ageMin(t.pool);
     if (t.calledSeq === null) {
       const gate = checkGates(t.pool, age);
-      if (gate.pass) {
+      // A call must rest on fresh figures, never on stale tracked data.
+      const fresh = Date.now() - Date.parse(t.lastSeenAt) <= 240_000;
+      if (gate.pass && fresh && age <= GATES.maxAgeMin) {
         const enrichment = await enrich(t.pool, cg, rpc);
         const result = scorePool(t.pool, enrichment, age, t.firstSeenPriceUsd);
         const decision = log.append({
@@ -174,9 +212,10 @@ async function cycle(
         t.calledSeq = decision.seq;
         console.log(`[call #${decision.seq}] ${decision.call} ${decision.symbol} score=${decision.score}`);
       } else {
-        t.lastGateReason = gate.reason;
+        t.lastGateReason = gate.pass ? "stale" : gate.reason;
         if (age > GATES.maxAgeMin) {
-          state.gatedOut[gate.reason] = (state.gatedOut[gate.reason] ?? 0) + 1;
+          const reason = gate.pass ? "expired" : gate.reason;
+          state.gatedOut[reason] = (state.gatedOut[reason] ?? 0) + 1;
           delete state.tracked[addr];
         }
       }
@@ -189,11 +228,25 @@ async function cycle(
   const decisions = readDecisions(DECISIONS);
   const rechecks = readRechecks(RECHECKS);
   const done = new Set(rechecks.map((r) => `${r.seq}:${r.horizonH}`));
+  // Cap rechecks per cycle so a backlog cannot starve discovery; oldest
+  // decisions first, the rest roll to the next cycle (ts records the truth).
+  let recheckBudget = cg.hasKey ? 25 : 3;
+  recheckLoop:
   for (const d of decisions) {
     for (const horizonH of [1, 6, 24]) {
+      if (recheckBudget <= 0) break recheckLoop;
       if (done.has(`${d.seq}:${horizonH}`)) continue;
       if (Date.now() - Date.parse(d.ts) < horizonH * 3_600_000) continue;
-      const pool = await cg.poolByAddress(d.pool);
+      recheckBudget--;
+      let pool: PoolSnapshot | null;
+      try {
+        pool = await cg.poolByAddress(d.pool);
+      } catch (err) {
+        // Rate limit / network error is not evidence of death: skip and
+        // retry next cycle rather than recording a false recheck.
+        console.error("[recheck error]", err instanceof Error ? err.message : err);
+        break recheckLoop;
+      }
       const price = pool?.priceUsd ?? null;
       const change =
         price !== null && d.inputs.priceUsd
@@ -238,12 +291,12 @@ async function cycle(
     mock: false,
     dataSource: cg.source,
     funnel: {
-      seen: state.seenPools.length,
+      seen: state.seenTotal,
       tracked: Object.keys(state.tracked).length,
       gatedOut: state.gatedOut,
       called: decisions.length,
     },
-    calls: [...decisions].reverse().slice(0, 200).map((d) => ({
+    calls: [...decisions].reverse().slice(0, 500).map((d) => ({
       ...d, rechecks: rechecksBySeq.get(d.seq) ?? [],
     })),
     board,
@@ -257,16 +310,30 @@ async function cycle(
       lastPollAt: state.lastPollAt, version: VERSION,
     },
   };
-  writeFileSync(SNAPSHOT, JSON.stringify(snapshot, null, 1));
-  writeFileSync(STATE, JSON.stringify(state));
+  writeAtomic(SNAPSHOT, JSON.stringify(snapshot, null, 1));
+  writeAtomic(STATE, JSON.stringify(state));
+  console.log(
+    `[poll ${state.polls}] seen=${state.seenTotal} tracked=${Object.keys(state.tracked).length} ` +
+    `called=${decisions.length} gated=${JSON.stringify(state.gatedOut)}`,
+  );
 }
 
 async function main(): Promise<void> {
   mkdirSync(DATA, { recursive: true });
+  // Load .env if present (judge path: cp .env.example .env + key). Real env
+  // vars already set (e.g. systemd EnvironmentFile) take precedence in Node.
+  try { process.loadEnvFile(join(ROOT, ".env")); } catch { /* no .env: keyless */ }
   const cg = new CoinGeckoClient(configFromEnv());
   const rpc = new SolanaRpc();
   const log = new DecisionLog(DECISIONS);
   const state = loadState();
+  // Reconcile: a crash between log append and state save must not duplicate
+  // a call for the same pool on restart. The log is the source of truth.
+  const seqByPool = new Map(readDecisions(DECISIONS).map((d) => [d.pool, d.seq]));
+  for (const t of Object.values(state.tracked)) {
+    const seq = seqByPool.get(t.pool.pool);
+    if (seq !== undefined) t.calledSeq = seq;
+  }
   const pollSeconds = Math.max(30, parseInt(process.env.POLL_SECONDS ?? "60", 10) || 60);
   console.log(
     `Callsheet agent v${VERSION} | data source: ${cg.source} | poll ${pollSeconds}s | ` +
