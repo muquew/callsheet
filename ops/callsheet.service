@@ -9,6 +9,10 @@ WorkingDirectory=/home/hatch/workspace/goals/ugig-net-agent/hidden_files/long-ta
 Environment=POLL_SECONDS=60
 Environment=NODE_ENV=production
 EnvironmentFile=-/home/hatch/workspace/goals/ugig-net-agent/hidden_files/long-tail-agent/.env
+# VM egress proxy (this VM has no direct internet). File lives outside the
+# repo because it carries a credential; absent on a normal host, where the
+# agent reaches the APIs directly.
+EnvironmentFile=-/etc/callsheet-proxy.env
 ExecStart=/home/hatch/workspace/goals/ugig-net-agent/hidden_files/long-tail-agent/node_modules/.bin/tsx src/agent/main.ts
 Restart=always
 RestartSec=10
