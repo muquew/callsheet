@@ -23,7 +23,13 @@ const TYPES: Record<string, string> = {
 createServer(async (req, res) => {
   try {
     let path = decodeURIComponent(new URL(req.url ?? "/", "http://x").pathname);
-    if (path === "/") path = "/dashboard/index.html";
+    if (path === "/" || path === "/dashboard" || path === "/dashboard/") {
+      // Redirect (not rewrite) so the dashboard's relative asset and
+      // ../data/snapshot.json paths resolve correctly.
+      res.writeHead(302, { location: "/dashboard/index.html" });
+      res.end();
+      return;
+    }
     const file = normalize(join(ROOT, path));
     if (!file.startsWith(ROOT) || file.includes("/.env")) throw new Error("forbidden");
     const body = await readFile(file);
