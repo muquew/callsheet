@@ -1,252 +1,21 @@
 {
- "generatedAt": "2026-12-08T05:09:17.222Z",
- "mock": true,
+ "generatedAt": "2026-12-08T05:25:32.748Z",
+ "mock": false,
  "dataSource": "geckoterminal-keyless",
  "funnel": {
-  "seen": 12480,
-  "tracked": 86,
-  "called": 3,
-  "gatedOut": {
-   "survival": 9102,
-   "quote": 210,
-   "liquidity": 2640,
-   "breadth": 388,
-   "activity": 54
-  }
+  "seen": 142,
+  "tracked": 142,
+  "gatedOut": {},
+  "called": 11
  },
  "calls": [
   {
-   "seq": 3,
-   "ts": "2026-12-08T03:34:17.222Z",
-   "pool": "MOCKPOOL3",
-   "token": "MOCKTOKEN3",
-   "symbol": "MOCK-WATCH",
-   "name": "MOCK-WATCH (mock)",
-   "dex": "pump-fun",
-   "call": "WATCH",
-   "score": 72,
-   "terms": [
-    {
-     "key": "liquidity",
-     "label": "Liquidity depth",
-     "weight": 20,
-     "value": 0.7,
-     "points": 14,
-     "input": "reserve $42,000",
-     "formula": "log scale $5k→0, $250k→1"
-    },
-    {
-     "key": "authority",
-     "label": "Authority safety",
-     "weight": 20,
-     "value": 1,
-     "points": 20,
-     "input": "mint authority revoked; freeze authority revoked",
-     "formula": "mint revoked = half, freeze revoked = half"
-    },
-    {
-     "key": "holders",
-     "label": "Holder concentration",
-     "weight": 15,
-     "value": 0.6,
-     "points": 9,
-     "input": "top-10 hold 36.0% of supply",
-     "formula": "≤20%→1, ≥60%→0, linear"
-    },
-    {
-     "key": "breadth",
-     "label": "Trader breadth",
-     "weight": 15,
-     "value": 0.55,
-     "points": 8.3,
-     "input": "120 unique traders (1h), 80 buyers / 55 sellers",
-     "formula": "log scale 25→0, 500→1, scaled by balance"
-    },
-    {
-     "key": "volume",
-     "label": "Volume quality",
-     "weight": 10,
-     "value": 0.9,
-     "points": 9,
-     "input": "1h volume $18,000, turnover 0.43× reserve",
-     "formula": "turnover 0.05–1.5× healthy"
-    },
-    {
-     "key": "gt",
-     "label": "GeckoTerminal trust",
-     "weight": 10,
-     "value": 0.5,
-     "points": 5,
-     "input": "gt_score unavailable (needs Analyst key token-info)",
-     "formula": "neutral 0.5 when unknown"
-    },
-    {
-     "key": "survival",
-     "label": "Survival & momentum",
-     "weight": 10,
-     "value": 0.65,
-     "points": 6.5,
-     "input": "age 24 min; price +18% vs first seen",
-     "formula": "half age, half price vs first seen"
-    }
-   ],
-   "inputs": {
-    "priceUsd": 0.00042,
-    "reserveUsd": 42000,
-    "fdvUsd": 168000,
-    "volumeH1": 18000,
-    "uniqueTradersH1": 120,
-    "poolAgeMin": 24,
-    "enrichment": {
-     "mintAuthorityRevoked": true,
-     "freezeAuthorityRevoked": true,
-     "top10SharePct": 36,
-     "holderCount": null,
-     "gtScore": null,
-     "isHoneypot": null,
-     "notes": [
-      "top-10 includes pool/bonding-curve vaults (upper bound)"
-     ]
-    }
-   },
-   "reasons": [
-    "mock reason — dev preview only"
-   ],
-   "overrides": [],
-   "prevHash": "3333333333333333333333333333333333333333333333333333333333333333",
-   "hash": "4444444444444444444444444444444444444444444444444444444444444444",
-   "rechecks": [
-    {
-     "seq": 3,
-     "ts": "2026-12-08T04:34:17.222Z",
-     "horizonH": 1,
-     "priceUsd": 0.00051,
-     "reserveUsd": 48000,
-     "alive": true,
-     "priceChangePctFromCall": 21.4
-    }
-   ]
-  },
-  {
-   "seq": 2,
-   "ts": "2026-12-08T00:09:17.222Z",
-   "pool": "MOCKPOOL2",
-   "token": "MOCKTOKEN2",
-   "symbol": "MOCK-AVOID",
-   "name": "MOCK-AVOID (mock)",
-   "dex": "pump-fun",
-   "call": "AVOID",
-   "score": 28,
-   "terms": [
-    {
-     "key": "liquidity",
-     "label": "Liquidity depth",
-     "weight": 20,
-     "value": 0.7,
-     "points": 14,
-     "input": "reserve $6,200",
-     "formula": "log scale $5k→0, $250k→1"
-    },
-    {
-     "key": "authority",
-     "label": "Authority safety",
-     "weight": 20,
-     "value": 1,
-     "points": 20,
-     "input": "mint authority revoked; freeze authority revoked",
-     "formula": "mint revoked = half, freeze revoked = half"
-    },
-    {
-     "key": "holders",
-     "label": "Holder concentration",
-     "weight": 15,
-     "value": 0.6,
-     "points": 9,
-     "input": "top-10 hold 36.0% of supply",
-     "formula": "≤20%→1, ≥60%→0, linear"
-    },
-    {
-     "key": "breadth",
-     "label": "Trader breadth",
-     "weight": 15,
-     "value": 0.55,
-     "points": 8.3,
-     "input": "120 unique traders (1h), 80 buyers / 55 sellers",
-     "formula": "log scale 25→0, 500→1, scaled by balance"
-    },
-    {
-     "key": "volume",
-     "label": "Volume quality",
-     "weight": 10,
-     "value": 0.9,
-     "points": 9,
-     "input": "1h volume $18,000, turnover 0.43× reserve",
-     "formula": "turnover 0.05–1.5× healthy"
-    },
-    {
-     "key": "gt",
-     "label": "GeckoTerminal trust",
-     "weight": 10,
-     "value": 0.5,
-     "points": 5,
-     "input": "gt_score unavailable (needs Analyst key token-info)",
-     "formula": "neutral 0.5 when unknown"
-    },
-    {
-     "key": "survival",
-     "label": "Survival & momentum",
-     "weight": 10,
-     "value": 0.65,
-     "points": 6.5,
-     "input": "age 24 min; price +18% vs first seen",
-     "formula": "half age, half price vs first seen"
-    }
-   ],
-   "inputs": {
-    "priceUsd": 0.00011,
-    "reserveUsd": 6200,
-    "fdvUsd": 24800,
-    "volumeH1": 18000,
-    "uniqueTradersH1": 120,
-    "poolAgeMin": 24,
-    "enrichment": {
-     "mintAuthorityRevoked": true,
-     "freezeAuthorityRevoked": true,
-     "top10SharePct": 36,
-     "holderCount": null,
-     "gtScore": null,
-     "isHoneypot": null,
-     "notes": [
-      "top-10 includes pool/bonding-curve vaults (upper bound)"
-     ]
-    }
-   },
-   "reasons": [
-    "mock reason — dev preview only"
-   ],
-   "overrides": [],
-   "prevHash": "2222222222222222222222222222222222222222222222222222222222222222",
-   "hash": "3333333333333333333333333333333333333333333333333333333333333333",
-   "rechecks": [
-    {
-     "seq": 2,
-     "ts": "2026-12-08T01:09:17.222Z",
-     "horizonH": 1,
-     "priceUsd": 0.00003,
-     "reserveUsd": 900,
-     "alive": true,
-     "priceChangePctFromCall": -72.7
-    }
-   ]
-  },
-  {
-   "seq": 1,
-   "ts": "2026-12-07T04:09:17.222Z",
-   "pool": "MOCKPOOL1",
-   "token": "MOCKTOKEN1",
-   "symbol": "MOCK-INVESTIGATE",
-   "name": "MOCK-INVESTIGATE (mock)",
-   "dex": "pump-fun",
+   "ts": "2026-12-08T05:25:32.746Z",
+   "pool": "5ScTjozVGBRtzsEBuMp6Ds39z6AHz6Eiv8NuBMHfz9fM",
+   "token": "F4Qz8YWRFjAiCyrphNkqjhiYHMtEhsMpLSN6QWVczWwe",
+   "symbol": "Jesus",
+   "name": "So Did Jesus",
+   "dex": "pumpswap",
    "call": "INVESTIGATE",
    "score": 54,
    "terms": [
@@ -254,185 +23,3960 @@
      "key": "liquidity",
      "label": "Liquidity depth",
      "weight": 20,
-     "value": 0.7,
-     "points": 14,
-     "input": "reserve $21,000",
-     "formula": "log scale $5k→0, $250k→1"
+     "value": 0.11149779652752292,
+     "input": "reserve $7,734",
+     "formula": "log scale $5k→0, $250k→1",
+     "points": 2.2
     },
     {
      "key": "authority",
      "label": "Authority safety",
      "weight": 20,
      "value": 1,
-     "points": 20,
      "input": "mint authority revoked; freeze authority revoked",
-     "formula": "mint revoked = half, freeze revoked = half"
+     "formula": "mint revoked = half, freeze revoked = half",
+     "unknown": false,
+     "points": 20
     },
     {
      "key": "holders",
      "label": "Holder concentration",
      "weight": 15,
-     "value": 0.6,
-     "points": 9,
-     "input": "top-10 hold 36.0% of supply",
-     "formula": "≤20%→1, ≥60%→0, linear"
+     "value": 0.5,
+     "unknown": true,
+     "input": "holder data unavailable",
+     "formula": "neutral 0.5 when unknown",
+     "points": 7.5
     },
     {
      "key": "breadth",
      "label": "Trader breadth",
      "weight": 15,
-     "value": 0.55,
-     "points": 8.3,
-     "input": "120 unique traders (1h), 80 buyers / 55 sellers",
-     "formula": "log scale 25→0, 500→1, scaled by balance"
+     "value": 0.4166237914023837,
+     "input": "143 unique traders (1h), 142 buyers / 24 sellers",
+     "formula": "log scale 25→0, 500→1, scaled by buyer/seller balance",
+     "points": 6.2
     },
     {
      "key": "volume",
      "label": "Volume quality",
      "weight": 10,
-     "value": 0.9,
-     "points": 9,
-     "input": "1h volume $18,000, turnover 0.43× reserve",
-     "formula": "turnover 0.05–1.5× healthy"
+     "value": 1,
+     "input": "1h volume $3,742, turnover 0.48× reserve",
+     "formula": "turnover 0.05–1.5× healthy; extremes penalized (dead or wash-like)",
+     "points": 10
     },
     {
      "key": "gt",
      "label": "GeckoTerminal trust",
      "weight": 10,
      "value": 0.5,
-     "points": 5,
+     "unknown": true,
      "input": "gt_score unavailable (needs Analyst key token-info)",
-     "formula": "neutral 0.5 when unknown"
+     "formula": "neutral 0.5 when unknown",
+     "points": 5
     },
     {
      "key": "survival",
      "label": "Survival & momentum",
      "weight": 10,
-     "value": 0.65,
-     "points": 6.5,
-     "input": "age 24 min; price +18% vs first seen",
-     "formula": "half age, half price vs first seen"
+     "value": 0.3329413943760115,
+     "input": "age 4 min; price 14% vs first seen",
+     "formula": "half age survived (3→60 min), half price vs first seen",
+     "points": 3.3
     }
    ],
    "inputs": {
-    "priceUsd": 0.0009,
-    "reserveUsd": 21000,
-    "fdvUsd": 84000,
-    "volumeH1": 18000,
-    "uniqueTradersH1": 120,
-    "poolAgeMin": 24,
+    "priceUsd": 0.000004432343897667803,
+    "reserveUsd": 7733.951,
+    "fdvUsd": 4432.3439024323,
+    "volumeH1": 3742.1641476479,
+    "uniqueTradersH1": 143,
+    "poolAgeMin": 4.5,
     "enrichment": {
      "mintAuthorityRevoked": true,
      "freezeAuthorityRevoked": true,
-     "top10SharePct": 36,
+     "top10SharePct": null,
      "holderCount": null,
      "gtScore": null,
      "isHoneypot": null,
      "notes": [
-      "top-10 includes pool/bonding-curve vaults (upper bound)"
+      "gt_score unavailable without Analyst key"
      ]
     }
    },
    "reasons": [
-    "mock reason — dev preview only"
+    "thin reserve ($7,734)",
+    "mint + freeze authorities revoked"
    ],
    "overrides": [],
-   "prevHash": "1111111111111111111111111111111111111111111111111111111111111111",
-   "hash": "2222222222222222222222222222222222222222222222222222222222222222",
-   "rechecks": [
+   "seq": 11,
+   "prevHash": "b790fcc62ae088e107b5cf4cdf97d89ca1e96709ef209a92df9dc48e0b311790",
+   "hash": "ea0d6bfa74f0db3a71756dcbcad77e3184a8c06c69a5a1c5bc9ba8aca705521c",
+   "rechecks": []
+  },
+  {
+   "ts": "2026-12-08T05:25:25.899Z",
+   "pool": "HDDugX6x3VkjCu53kxak6gxSVnjUYedzDkUiA6x5a7GA",
+   "token": "5vpGurmPQgEEyjXWXQESgVHAAmeAMX1UrSUhhBWLZ1F1",
+   "symbol": "MEMESTONK",
+   "name": "Memestonk",
+   "dex": "pumpswap",
+   "call": "INVESTIGATE",
+   "score": 56,
+   "terms": [
     {
-     "seq": 1,
-     "ts": "2026-12-07T05:09:17.222Z",
-     "horizonH": 1,
-     "priceUsd": 0.0011,
-     "reserveUsd": 25000,
-     "alive": true,
-     "priceChangePctFromCall": 22.2
+     "key": "liquidity",
+     "label": "Liquidity depth",
+     "weight": 20,
+     "value": 0.19033447970593032,
+     "input": "reserve $10,528",
+     "formula": "log scale $5k→0, $250k→1",
+     "points": 3.8
     },
     {
-     "seq": 1,
-     "ts": "2026-12-08T04:09:17.222Z",
-     "horizonH": 24,
-     "priceUsd": 0.0002,
-     "reserveUsd": 300,
-     "alive": false,
-     "priceChangePctFromCall": -77.8
+     "key": "authority",
+     "label": "Authority safety",
+     "weight": 20,
+     "value": 1,
+     "input": "mint authority revoked; freeze authority revoked",
+     "formula": "mint revoked = half, freeze revoked = half",
+     "unknown": false,
+     "points": 20
+    },
+    {
+     "key": "holders",
+     "label": "Holder concentration",
+     "weight": 15,
+     "value": 0.5,
+     "unknown": true,
+     "input": "holder data unavailable",
+     "formula": "neutral 0.5 when unknown",
+     "points": 7.5
+    },
+    {
+     "key": "breadth",
+     "label": "Trader breadth",
+     "weight": 15,
+     "value": 0.437778312463213,
+     "input": "154 unique traders (1h), 151 buyers / 27 sellers",
+     "formula": "log scale 25→0, 500→1, scaled by buyer/seller balance",
+     "points": 6.6
+    },
+    {
+     "key": "volume",
+     "label": "Volume quality",
+     "weight": 10,
+     "value": 1,
+     "input": "1h volume $3,052, turnover 0.29× reserve",
+     "formula": "turnover 0.05–1.5× healthy; extremes penalized (dead or wash-like)",
+     "points": 10
+    },
+    {
+     "key": "gt",
+     "label": "GeckoTerminal trust",
+     "weight": 10,
+     "value": 0.5,
+     "unknown": true,
+     "input": "gt_score unavailable (needs Analyst key token-info)",
+     "formula": "neutral 0.5 when unknown",
+     "points": 5
+    },
+    {
+     "key": "survival",
+     "label": "Survival & momentum",
+     "weight": 10,
+     "value": 0.3363566978823584,
+     "input": "age 4 min; price 15% vs first seen",
+     "formula": "half age survived (3→60 min), half price vs first seen",
+     "points": 3.4
     }
-   ]
+   ],
+   "inputs": {
+    "priceUsd": 0.0000057059895576816305,
+    "reserveUsd": 10527.92,
+    "fdvUsd": 5705.989558,
+    "volumeH1": 3052.4730901845,
+    "uniqueTradersH1": 154,
+    "poolAgeMin": 4.1,
+    "enrichment": {
+     "mintAuthorityRevoked": true,
+     "freezeAuthorityRevoked": true,
+     "top10SharePct": null,
+     "holderCount": null,
+     "gtScore": null,
+     "isHoneypot": null,
+     "notes": [
+      "gt_score unavailable without Analyst key"
+     ]
+    }
+   },
+   "reasons": [
+    "mint + freeze authorities revoked",
+    "broad trader base (154 in 1h)"
+   ],
+   "overrides": [],
+   "seq": 10,
+   "prevHash": "8f81f97550f9135e42c0f28ad5a79320dd8eb71dfcf33de59de822980272f639",
+   "hash": "b790fcc62ae088e107b5cf4cdf97d89ca1e96709ef209a92df9dc48e0b311790",
+   "rechecks": []
+  },
+  {
+   "ts": "2026-12-08T05:25:18.962Z",
+   "pool": "B17p2aqXddBYE7zcnxvNFK8gZbJT5qB7Df4UbN9j6DMV",
+   "token": "5rZ6h7qgUfAv2saufBES6bUL6Tj12GmFF3RLhQQ6gG4w",
+   "symbol": "ALM",
+   "name": "Silo",
+   "dex": "pumpswap",
+   "call": "INVESTIGATE",
+   "score": 57,
+   "terms": [
+    {
+     "key": "liquidity",
+     "label": "Liquidity depth",
+     "weight": 20,
+     "value": 0.22179279079617706,
+     "input": "reserve $11,907",
+     "formula": "log scale $5k→0, $250k→1",
+     "points": 4.4
+    },
+    {
+     "key": "authority",
+     "label": "Authority safety",
+     "weight": 20,
+     "value": 1,
+     "input": "mint authority revoked; freeze authority revoked",
+     "formula": "mint revoked = half, freeze revoked = half",
+     "unknown": false,
+     "points": 20
+    },
+    {
+     "key": "holders",
+     "label": "Holder concentration",
+     "weight": 15,
+     "value": 0.5,
+     "unknown": true,
+     "input": "holder data unavailable",
+     "formula": "neutral 0.5 when unknown",
+     "points": 7.5
+    },
+    {
+     "key": "breadth",
+     "label": "Trader breadth",
+     "weight": 15,
+     "value": 0.7298360744542913,
+     "input": "441 unique traders (1h), 434 buyers / 110 sellers",
+     "formula": "log scale 25→0, 500→1, scaled by buyer/seller balance",
+     "points": 10.9
+    },
+    {
+     "key": "volume",
+     "label": "Volume quality",
+     "weight": 10,
+     "value": 0.37661972996060494,
+     "input": "1h volume $47,422, turnover 3.98× reserve",
+     "formula": "turnover 0.05–1.5× healthy; extremes penalized (dead or wash-like)",
+     "points": 3.8
+    },
+    {
+     "key": "gt",
+     "label": "GeckoTerminal trust",
+     "weight": 10,
+     "value": 0.5,
+     "unknown": true,
+     "input": "gt_score unavailable (needs Analyst key token-info)",
+     "formula": "neutral 0.5 when unknown",
+     "points": 5
+    },
+    {
+     "key": "survival",
+     "label": "Survival & momentum",
+     "weight": 10,
+     "value": 0.5079100877192982,
+     "input": "age 4 min; price 87% vs first seen",
+     "formula": "half age survived (3→60 min), half price vs first seen",
+     "points": 5.1
+    }
+   ],
+   "inputs": {
+    "priceUsd": 0.000041371280686397614,
+    "reserveUsd": 11906.6422,
+    "fdvUsd": 41371.28069,
+    "volumeH1": 47421.741027397,
+    "uniqueTradersH1": 441,
+    "poolAgeMin": 3.9,
+    "enrichment": {
+     "mintAuthorityRevoked": true,
+     "freezeAuthorityRevoked": true,
+     "top10SharePct": null,
+     "holderCount": null,
+     "gtScore": null,
+     "isHoneypot": null,
+     "notes": [
+      "gt_score unavailable without Analyst key"
+     ]
+    }
+   },
+   "reasons": [
+    "mint + freeze authorities revoked",
+    "broad trader base (441 in 1h)",
+    "turnover looks wash-like"
+   ],
+   "overrides": [],
+   "seq": 9,
+   "prevHash": "7d7ec98e0562008c18a14f025687a1447de96e1a40d869fd0d27502f8f2c5740",
+   "hash": "8f81f97550f9135e42c0f28ad5a79320dd8eb71dfcf33de59de822980272f639",
+   "rechecks": []
+  },
+  {
+   "ts": "2026-12-08T05:24:27.301Z",
+   "pool": "E8fU9Jy9wFc8mtBszunqD6SA3awExk2iCt73PizMpRjY",
+   "token": "Hrno12yzsMzm5jJwCWA4T7KUqx3r378ieMqNqG6EsrAT",
+   "symbol": "ALM",
+   "name": "Asian Lives Matter",
+   "dex": "pumpswap",
+   "call": "INVESTIGATE",
+   "score": 55,
+   "terms": [
+    {
+     "key": "liquidity",
+     "label": "Liquidity depth",
+     "weight": 20,
+     "value": 0.276011020785595,
+     "input": "reserve $14,720",
+     "formula": "log scale $5k→0, $250k→1",
+     "points": 5.5
+    },
+    {
+     "key": "authority",
+     "label": "Authority safety",
+     "weight": 20,
+     "value": 1,
+     "input": "mint authority revoked; freeze authority revoked",
+     "formula": "mint revoked = half, freeze revoked = half",
+     "unknown": false,
+     "points": 20
+    },
+    {
+     "key": "holders",
+     "label": "Holder concentration",
+     "weight": 15,
+     "value": 0.5,
+     "unknown": true,
+     "input": "holder data unavailable",
+     "formula": "neutral 0.5 when unknown",
+     "points": 7.5
+    },
+    {
+     "key": "breadth",
+     "label": "Trader breadth",
+     "weight": 15,
+     "value": 0.6908242612752722,
+     "input": "571 unique traders (1h), 570 buyers / 73 sellers",
+     "formula": "log scale 25→0, 500→1, scaled by buyer/seller balance",
+     "points": 10.4
+    },
+    {
+     "key": "volume",
+     "label": "Volume quality",
+     "weight": 10,
+     "value": 0.37094840647201394,
+     "input": "1h volume $59,523, turnover 4.04× reserve",
+     "formula": "turnover 0.05–1.5× healthy; extremes penalized (dead or wash-like)",
+     "points": 3.7
+    },
+    {
+     "key": "gt",
+     "label": "GeckoTerminal trust",
+     "weight": 10,
+     "value": 0.5,
+     "unknown": true,
+     "input": "gt_score unavailable (needs Analyst key token-info)",
+     "formula": "neutral 0.5 when unknown",
+     "points": 5
+    },
+    {
+     "key": "survival",
+     "label": "Survival & momentum",
+     "weight": 10,
+     "value": 0.3078994923710257,
+     "input": "age 4 min; price 10% vs first seen",
+     "formula": "half age survived (3→60 min), half price vs first seen",
+     "points": 3.1
+    }
+   ],
+   "inputs": {
+    "priceUsd": 0.00001066322513273427,
+    "reserveUsd": 14719.8861,
+    "fdvUsd": 10663.2251406632,
+    "volumeH1": 59522.6418681645,
+    "uniqueTradersH1": 571,
+    "poolAgeMin": 3.8,
+    "enrichment": {
+     "mintAuthorityRevoked": true,
+     "freezeAuthorityRevoked": true,
+     "top10SharePct": null,
+     "holderCount": null,
+     "gtScore": null,
+     "isHoneypot": null,
+     "notes": [
+      "gt_score unavailable without Analyst key"
+     ]
+    }
+   },
+   "reasons": [
+    "mint + freeze authorities revoked",
+    "broad trader base (571 in 1h)",
+    "turnover looks wash-like"
+   ],
+   "overrides": [],
+   "seq": 8,
+   "prevHash": "ea1e0f5d2771f5c6a00c8f3c8db5f3628a071429c92574f39c9859227e0cd919",
+   "hash": "7d7ec98e0562008c18a14f025687a1447de96e1a40d869fd0d27502f8f2c5740",
+   "rechecks": []
+  },
+  {
+   "ts": "2026-12-08T05:24:20.304Z",
+   "pool": "ExEzcYDjcp1xaaYb3pA84MqNhRxR3VtYASvrtxrL26xb",
+   "token": "Fnwmk8D8b2uUWfuJqYDmgPNMHJsLQKGCaV5GCTtkNGn8",
+   "symbol": "GRINDOOR",
+   "name": "Cupsey The Grindoor",
+   "dex": "pumpswap",
+   "call": "INVESTIGATE",
+   "score": 62,
+   "terms": [
+    {
+     "key": "liquidity",
+     "label": "Liquidity depth",
+     "weight": 20,
+     "value": 0.3614205771631185,
+     "input": "reserve $20,560",
+     "formula": "log scale $5k→0, $250k→1",
+     "points": 7.2
+    },
+    {
+     "key": "authority",
+     "label": "Authority safety",
+     "weight": 20,
+     "value": 1,
+     "input": "mint authority revoked; freeze authority revoked",
+     "formula": "mint revoked = half, freeze revoked = half",
+     "unknown": false,
+     "points": 20
+    },
+    {
+     "key": "holders",
+     "label": "Holder concentration",
+     "weight": 15,
+     "value": 0.5,
+     "unknown": true,
+     "input": "holder data unavailable",
+     "formula": "neutral 0.5 when unknown",
+     "points": 7.5
+    },
+    {
+     "key": "breadth",
+     "label": "Trader breadth",
+     "weight": 15,
+     "value": 0.5723096906024618,
+     "input": "284 unique traders (1h), 283 buyers / 43 sellers",
+     "formula": "log scale 25→0, 500→1, scaled by buyer/seller balance",
+     "points": 8.6
+    },
+    {
+     "key": "volume",
+     "label": "Volume quality",
+     "weight": 10,
+     "value": 1,
+     "input": "1h volume $11,455, turnover 0.56× reserve",
+     "formula": "turnover 0.05–1.5× healthy; extremes penalized (dead or wash-like)",
+     "points": 10
+    },
+    {
+     "key": "gt",
+     "label": "GeckoTerminal trust",
+     "weight": 10,
+     "value": 0.5,
+     "unknown": true,
+     "input": "gt_score unavailable (needs Analyst key token-info)",
+     "formula": "neutral 0.5 when unknown",
+     "points": 5
+    },
+    {
+     "key": "survival",
+     "label": "Survival & momentum",
+     "weight": 10,
+     "value": 0.34678801566571904,
+     "input": "age 4 min; price 18% vs first seen",
+     "formula": "half age survived (3→60 min), half price vs first seen",
+     "points": 3.5
+    }
+   ],
+   "inputs": {
+    "priceUsd": 0.00001260802715236012,
+    "reserveUsd": 20559.5083,
+    "fdvUsd": 12608.0271752161,
+    "volumeH1": 11455.3555983391,
+    "uniqueTradersH1": 284,
+    "poolAgeMin": 3.7,
+    "enrichment": {
+     "mintAuthorityRevoked": true,
+     "freezeAuthorityRevoked": true,
+     "top10SharePct": null,
+     "holderCount": null,
+     "gtScore": null,
+     "isHoneypot": null,
+     "notes": [
+      "gt_score unavailable without Analyst key"
+     ]
+    }
+   },
+   "reasons": [
+    "mint + freeze authorities revoked",
+    "broad trader base (284 in 1h)"
+   ],
+   "overrides": [],
+   "seq": 7,
+   "prevHash": "a36a25c18cb618f76f4885409ef0817c1ec87acc0ae0c96009e342f8cde93731",
+   "hash": "ea1e0f5d2771f5c6a00c8f3c8db5f3628a071429c92574f39c9859227e0cd919",
+   "rechecks": []
+  },
+  {
+   "ts": "2026-12-08T05:24:13.421Z",
+   "pool": "GKeNQcfa5z3Y34djy5jwU6h8xFPHBdciR4qmUePrSv9P",
+   "token": "DtX6QgY26Eu4x1KmSGxf5dmjHALvVNugZRUjDCPjV1Bt",
+   "symbol": "ZAP",
+   "name": "Zap Labs",
+   "dex": "pumpswap",
+   "call": "INVESTIGATE",
+   "score": 58,
+   "terms": [
+    {
+     "key": "liquidity",
+     "label": "Liquidity depth",
+     "weight": 20,
+     "value": 0.40966203692843856,
+     "input": "reserve $24,830",
+     "formula": "log scale $5k→0, $250k→1",
+     "points": 8.2
+    },
+    {
+     "key": "authority",
+     "label": "Authority safety",
+     "weight": 20,
+     "value": 1,
+     "input": "mint authority revoked; freeze authority revoked",
+     "formula": "mint revoked = half, freeze revoked = half",
+     "unknown": false,
+     "points": 20
+    },
+    {
+     "key": "holders",
+     "label": "Holder concentration",
+     "weight": 15,
+     "value": 0.5,
+     "unknown": true,
+     "input": "holder data unavailable",
+     "formula": "neutral 0.5 when unknown",
+     "points": 7.5
+    },
+    {
+     "key": "breadth",
+     "label": "Trader breadth",
+     "weight": 15,
+     "value": 0.2953419505022522,
+     "input": "95 unique traders (1h), 94 buyers / 8 sellers",
+     "formula": "log scale 25→0, 500→1, scaled by buyer/seller balance",
+     "points": 4.4
+    },
+    {
+     "key": "volume",
+     "label": "Volume quality",
+     "weight": 10,
+     "value": 1,
+     "input": "1h volume $13,815, turnover 0.56× reserve",
+     "formula": "turnover 0.05–1.5× healthy; extremes penalized (dead or wash-like)",
+     "points": 10
+    },
+    {
+     "key": "gt",
+     "label": "GeckoTerminal trust",
+     "weight": 10,
+     "value": 0.5,
+     "unknown": true,
+     "input": "gt_score unavailable (needs Analyst key token-info)",
+     "formula": "neutral 0.5 when unknown",
+     "points": 5
+    },
+    {
+     "key": "survival",
+     "label": "Survival & momentum",
+     "weight": 10,
+     "value": 0.2547418128654971,
+     "input": "age 4 min; price 0% vs first seen",
+     "formula": "half age survived (3→60 min), half price vs first seen",
+     "points": 2.5
+    }
+   ],
+   "inputs": {
+    "priceUsd": 0.0017618634144444727,
+    "reserveUsd": 24829.8169,
+    "fdvUsd": 1724110.723,
+    "volumeH1": 13814.588105778,
+    "uniqueTradersH1": 95,
+    "poolAgeMin": 3.5,
+    "enrichment": {
+     "mintAuthorityRevoked": true,
+     "freezeAuthorityRevoked": true,
+     "top10SharePct": null,
+     "holderCount": null,
+     "gtScore": null,
+     "isHoneypot": null,
+     "notes": [
+      "gt_score unavailable without Analyst key"
+     ]
+    }
+   },
+   "reasons": [
+    "mint + freeze authorities revoked"
+   ],
+   "overrides": [],
+   "seq": 6,
+   "prevHash": "2375810a0b5081bdbbd6bd343ab2370f51c643e618fe463eb4c583cf1d242318",
+   "hash": "a36a25c18cb618f76f4885409ef0817c1ec87acc0ae0c96009e342f8cde93731",
+   "rechecks": []
+  },
+  {
+   "ts": "2026-12-08T05:24:06.434Z",
+   "pool": "GN6xnd4raHwDVyu5q8swfhiAJUW2vWVx6hM7H4o5u11U",
+   "token": "Csk6nz4xeFrN5qnt1JQmSoLPtXa41iNfNWg8yn4ddrMz",
+   "symbol": "ALM",
+   "name": "Asian Lives Matter",
+   "dex": "pump-fun",
+   "call": "INVESTIGATE",
+   "score": 53,
+   "terms": [
+    {
+     "key": "liquidity",
+     "label": "Liquidity depth",
+     "weight": 20,
+     "value": 0.003932259903092775,
+     "input": "reserve $5,078",
+     "formula": "log scale $5k→0, $250k→1",
+     "points": 0.1
+    },
+    {
+     "key": "authority",
+     "label": "Authority safety",
+     "weight": 20,
+     "value": 1,
+     "input": "mint authority revoked; freeze authority revoked",
+     "formula": "mint revoked = half, freeze revoked = half",
+     "unknown": false,
+     "points": 20
+    },
+    {
+     "key": "holders",
+     "label": "Holder concentration",
+     "weight": 15,
+     "value": 0.5,
+     "unknown": true,
+     "input": "holder data unavailable",
+     "formula": "neutral 0.5 when unknown",
+     "points": 7.5
+    },
+    {
+     "key": "breadth",
+     "label": "Trader breadth",
+     "weight": 15,
+     "value": 0.8509887213280852,
+     "input": "397 unique traders (1h), 386 buyers / 260 sellers",
+     "formula": "log scale 25→0, 500→1, scaled by buyer/seller balance",
+     "points": 12.8
+    },
+    {
+     "key": "volume",
+     "label": "Volume quality",
+     "weight": 10,
+     "value": 0.21075105174368258,
+     "input": "1h volume $36,139, turnover 7.12× reserve",
+     "formula": "turnover 0.05–1.5× healthy; extremes penalized (dead or wash-like)",
+     "points": 2.1
+    },
+    {
+     "key": "gt",
+     "label": "GeckoTerminal trust",
+     "weight": 10,
+     "value": 0.5,
+     "unknown": true,
+     "input": "gt_score unavailable (needs Analyst key token-info)",
+     "formula": "neutral 0.5 when unknown",
+     "points": 5
+    },
+    {
+     "key": "survival",
+     "label": "Survival & momentum",
+     "weight": 10,
+     "value": 0.5303659356725147,
+     "input": "age 6 min; price 364% vs first seen",
+     "formula": "half age survived (3→60 min), half price vs first seen",
+     "points": 5.3
+    }
+   ],
+   "inputs": {
+    "priceUsd": 0.000023853082987471285,
+    "reserveUsd": 5077.5101,
+    "fdvUsd": 23475.65889,
+    "volumeH1": 36138.6815723367,
+    "uniqueTradersH1": 397,
+    "poolAgeMin": 6.5,
+    "enrichment": {
+     "mintAuthorityRevoked": true,
+     "freezeAuthorityRevoked": true,
+     "top10SharePct": null,
+     "holderCount": null,
+     "gtScore": null,
+     "isHoneypot": null,
+     "notes": [
+      "gt_score unavailable without Analyst key"
+     ]
+    }
+   },
+   "reasons": [
+    "thin reserve ($5,078)",
+    "mint + freeze authorities revoked",
+    "broad trader base (397 in 1h)",
+    "turnover looks wash-like"
+   ],
+   "overrides": [],
+   "seq": 5,
+   "prevHash": "083f7129e66d62d643df4881e98fd0cee3efbd773f657055e26191de1a0c2bc0",
+   "hash": "2375810a0b5081bdbbd6bd343ab2370f51c643e618fe463eb4c583cf1d242318",
+   "rechecks": []
+  },
+  {
+   "ts": "2026-12-08T05:23:15.101Z",
+   "pool": "CggJAGyJRo6rKJJAv5NqN9mfdNEPFdnCme2qzXWGq8vN",
+   "token": "BrLwg1oV16FRZTqw3f5mBraxcypJTov7aLg1V2SRXFo3",
+   "symbol": "ALM",
+   "name": "Asian Lives Matter",
+   "dex": "pumpswap",
+   "call": "INVESTIGATE",
+   "score": 55,
+   "terms": [
+    {
+     "key": "liquidity",
+     "label": "Liquidity depth",
+     "weight": 20,
+     "value": 0.24508643441336708,
+     "input": "reserve $13,043",
+     "formula": "log scale $5k→0, $250k→1",
+     "points": 4.9
+    },
+    {
+     "key": "authority",
+     "label": "Authority safety",
+     "weight": 20,
+     "value": 1,
+     "input": "mint authority revoked; freeze authority revoked",
+     "formula": "mint revoked = half, freeze revoked = half",
+     "unknown": false,
+     "points": 20
+    },
+    {
+     "key": "holders",
+     "label": "Holder concentration",
+     "weight": 15,
+     "value": 0.5,
+     "unknown": true,
+     "input": "holder data unavailable",
+     "formula": "neutral 0.5 when unknown",
+     "points": 7.5
+    },
+    {
+     "key": "breadth",
+     "label": "Trader breadth",
+     "weight": 15,
+     "value": 0.7026275115919629,
+     "input": "572 unique traders (1h), 564 buyers / 83 sellers",
+     "formula": "log scale 25→0, 500→1, scaled by buyer/seller balance",
+     "points": 10.5
+    },
+    {
+     "key": "volume",
+     "label": "Volume quality",
+     "weight": 10,
+     "value": 0.40975241291256814,
+     "input": "1h volume $47,746, turnover 3.66× reserve",
+     "formula": "turnover 0.05–1.5× healthy; extremes penalized (dead or wash-like)",
+     "points": 4.1
+    },
+    {
+     "key": "gt",
+     "label": "GeckoTerminal trust",
+     "weight": 10,
+     "value": 0.5,
+     "unknown": true,
+     "input": "gt_score unavailable (needs Analyst key token-info)",
+     "formula": "neutral 0.5 when unknown",
+     "points": 5
+    },
+    {
+     "key": "survival",
+     "label": "Survival & momentum",
+     "weight": 10,
+     "value": 0.30904902711266363,
+     "input": "age 4 min; price 11% vs first seen",
+     "formula": "half age survived (3→60 min), half price vs first seen",
+     "points": 3.1
+    }
+   ],
+   "inputs": {
+    "priceUsd": 0.00004399894093594788,
+    "reserveUsd": 13042.6099,
+    "fdvUsd": 42805.45144,
+    "volumeH1": 47745.6977274091,
+    "uniqueTradersH1": 572,
+    "poolAgeMin": 3.7,
+    "enrichment": {
+     "mintAuthorityRevoked": true,
+     "freezeAuthorityRevoked": true,
+     "top10SharePct": null,
+     "holderCount": null,
+     "gtScore": null,
+     "isHoneypot": null,
+     "notes": [
+      "gt_score unavailable without Analyst key"
+     ]
+    }
+   },
+   "reasons": [
+    "mint + freeze authorities revoked",
+    "broad trader base (572 in 1h)",
+    "turnover looks wash-like"
+   ],
+   "overrides": [],
+   "seq": 4,
+   "prevHash": "2363054de5613948ad738d7d230c10949722c5b5de9f7091922b81e316667124",
+   "hash": "083f7129e66d62d643df4881e98fd0cee3efbd773f657055e26191de1a0c2bc0",
+   "rechecks": []
+  },
+  {
+   "ts": "2026-12-08T05:23:07.709Z",
+   "pool": "E53cJskJE5ffomzQF9kJCFeLCAwGc1RDZ9kJ9hWRbqST",
+   "token": "STBy1XFzsC8CBe4G4Q4R9AYthiy67WDreN2rqaSB9Ay",
+   "symbol": "GRINDOOR",
+   "name": "Cupsey The Grindoor",
+   "dex": "pumpswap",
+   "call": "INVESTIGATE",
+   "score": 55,
+   "terms": [
+    {
+     "key": "liquidity",
+     "label": "Liquidity depth",
+     "weight": 20,
+     "value": 0.3283990513199494,
+     "input": "reserve $18,068",
+     "formula": "log scale $5k→0, $250k→1",
+     "points": 6.6
+    },
+    {
+     "key": "authority",
+     "label": "Authority safety",
+     "weight": 20,
+     "value": 1,
+     "input": "mint authority revoked; freeze authority revoked",
+     "formula": "mint revoked = half, freeze revoked = half",
+     "unknown": false,
+     "points": 20
+    },
+    {
+     "key": "holders",
+     "label": "Holder concentration",
+     "weight": 15,
+     "value": 0.5,
+     "unknown": true,
+     "input": "holder data unavailable",
+     "formula": "neutral 0.5 when unknown",
+     "points": 7.5
+    },
+    {
+     "key": "breadth",
+     "label": "Trader breadth",
+     "weight": 15,
+     "value": 0.23605555593659833,
+     "input": "67 unique traders (1h), 64 buyers / 11 sellers",
+     "formula": "log scale 25→0, 500→1, scaled by buyer/seller balance",
+     "points": 3.5
+    },
+    {
+     "key": "volume",
+     "label": "Volume quality",
+     "weight": 10,
+     "value": 1,
+     "input": "1h volume $2,338, turnover 0.13× reserve",
+     "formula": "turnover 0.05–1.5× healthy; extremes penalized (dead or wash-like)",
+     "points": 10
+    },
+    {
+     "key": "gt",
+     "label": "GeckoTerminal trust",
+     "weight": 10,
+     "value": 0.5,
+     "unknown": true,
+     "input": "gt_score unavailable (needs Analyst key token-info)",
+     "formula": "neutral 0.5 when unknown",
+     "points": 5
+    },
+    {
+     "key": "survival",
+     "label": "Survival & momentum",
+     "weight": 10,
+     "value": 0.25389093567251464,
+     "input": "age 3 min; price 0% vs first seen",
+     "formula": "half age survived (3→60 min), half price vs first seen",
+     "points": 2.5
+    }
+   ],
+   "inputs": {
+    "priceUsd": 0.00000986160213059351,
+    "reserveUsd": 18068.0025,
+    "fdvUsd": 9861.6021507232,
+    "volumeH1": 2338.1416817396,
+    "uniqueTradersH1": 67,
+    "poolAgeMin": 3.4,
+    "enrichment": {
+     "mintAuthorityRevoked": true,
+     "freezeAuthorityRevoked": true,
+     "top10SharePct": null,
+     "holderCount": null,
+     "gtScore": null,
+     "isHoneypot": null,
+     "notes": [
+      "gt_score unavailable without Analyst key"
+     ]
+    }
+   },
+   "reasons": [
+    "mint + freeze authorities revoked"
+   ],
+   "overrides": [],
+   "seq": 3,
+   "prevHash": "20bc5214cdb7a6c351ed2c15c8898697d34ec3b3b4393b072c701315cb592121",
+   "hash": "2363054de5613948ad738d7d230c10949722c5b5de9f7091922b81e316667124",
+   "rechecks": []
+  },
+  {
+   "ts": "2026-12-08T05:23:00.613Z",
+   "pool": "7PMaHAEv7WbyhFusmQzBywxcSzUJWf1JcwMNF8hS5gb5",
+   "token": "3Av3Wh4xc7NNziAkkFYYt3cT1rBpCdPEedQkAwiWNVa8",
+   "symbol": "ALM",
+   "name": "Asian Lives Matter",
+   "dex": "pumpswap",
+   "call": "AVOID",
+   "score": 53,
+   "terms": [
+    {
+     "key": "liquidity",
+     "label": "Liquidity depth",
+     "weight": 20,
+     "value": 0.21495318612011263,
+     "input": "reserve $11,592",
+     "formula": "log scale $5k→0, $250k→1",
+     "points": 4.3
+    },
+    {
+     "key": "authority",
+     "label": "Authority safety",
+     "weight": 20,
+     "value": 1,
+     "input": "mint authority revoked; freeze authority revoked",
+     "formula": "mint revoked = half, freeze revoked = half",
+     "unknown": false,
+     "points": 20
+    },
+    {
+     "key": "holders",
+     "label": "Holder concentration",
+     "weight": 15,
+     "value": 0.5,
+     "unknown": true,
+     "input": "holder data unavailable",
+     "formula": "neutral 0.5 when unknown",
+     "points": 7.5
+    },
+    {
+     "key": "breadth",
+     "label": "Trader breadth",
+     "weight": 15,
+     "value": 0.6349719114002204,
+     "input": "327 unique traders (1h), 321 buyers / 68 sellers",
+     "formula": "log scale 25→0, 500→1, scaled by buyer/seller balance",
+     "points": 9.5
+    },
+    {
+     "key": "volume",
+     "label": "Volume quality",
+     "weight": 10,
+     "value": 0.6363460562547718,
+     "input": "1h volume $27,325, turnover 2.36× reserve",
+     "formula": "turnover 0.05–1.5× healthy; extremes penalized (dead or wash-like)",
+     "points": 6.4
+    },
+    {
+     "key": "gt",
+     "label": "GeckoTerminal trust",
+     "weight": 10,
+     "value": 0.5,
+     "unknown": true,
+     "input": "gt_score unavailable (needs Analyst key token-info)",
+     "formula": "neutral 0.5 when unknown",
+     "points": 5
+    },
+    {
+     "key": "survival",
+     "label": "Survival & momentum",
+     "weight": 10,
+     "value": 0.012172222222222223,
+     "input": "age 4 min; price -100% vs first seen",
+     "formula": "half age survived (3→60 min), half price vs first seen",
+     "points": 0.1
+    }
+   ],
+   "inputs": {
+    "priceUsd": 3.004521058930059e-9,
+    "reserveUsd": 11592.2842,
+    "fdvUsd": 11.77872103,
+    "volumeH1": 27325.4247890526,
+    "uniqueTradersH1": 327,
+    "poolAgeMin": 4.4,
+    "enrichment": {
+     "mintAuthorityRevoked": true,
+     "freezeAuthorityRevoked": true,
+     "top10SharePct": null,
+     "holderCount": null,
+     "gtScore": null,
+     "isHoneypot": null,
+     "notes": [
+      "gt_score unavailable without Analyst key"
+     ]
+    }
+   },
+   "reasons": [
+    "mint + freeze authorities revoked",
+    "broad trader base (327 in 1h)",
+    "price already halved since first seen"
+   ],
+   "overrides": [
+    "price down ≥80% from first seen"
+   ],
+   "seq": 2,
+   "prevHash": "3182d7dea65c9bba7504d8b9d0a687b976e9a486fecbbdece21c108baf5e717c",
+   "hash": "20bc5214cdb7a6c351ed2c15c8898697d34ec3b3b4393b072c701315cb592121",
+   "rechecks": []
+  },
+  {
+   "ts": "2026-12-08T05:21:14.254Z",
+   "pool": "28gDvEjcsXtT3AGBDQoLwZhWHnredVgaL9m2qAy2Ycgi",
+   "token": "CvvDKJPFMqMYwLc2m1Jvb2Y2RxtbCHr7VQ8E2XTzggat",
+   "symbol": "QC",
+   "name": "Quantum Cracking",
+   "dex": "pumpswap",
+   "call": "INVESTIGATE",
+   "score": 60,
+   "terms": [
+    {
+     "key": "liquidity",
+     "label": "Liquidity depth",
+     "weight": 20,
+     "value": 0.444310356215353,
+     "input": "reserve $28,434",
+     "formula": "log scale $5k→0, $250k→1",
+     "points": 8.9
+    },
+    {
+     "key": "authority",
+     "label": "Authority safety",
+     "weight": 20,
+     "value": 1,
+     "input": "mint authority revoked; freeze authority revoked",
+     "formula": "mint revoked = half, freeze revoked = half",
+     "unknown": false,
+     "points": 20
+    },
+    {
+     "key": "holders",
+     "label": "Holder concentration",
+     "weight": 15,
+     "value": 0.5,
+     "unknown": true,
+     "input": "holder data unavailable",
+     "formula": "neutral 0.5 when unknown",
+     "points": 7.5
+    },
+    {
+     "key": "breadth",
+     "label": "Trader breadth",
+     "weight": 15,
+     "value": 0.31619977264620336,
+     "input": "70 unique traders (1h), 69 buyers / 46 sellers",
+     "formula": "log scale 25→0, 500→1, scaled by buyer/seller balance",
+     "points": 4.7
+    },
+    {
+     "key": "volume",
+     "label": "Volume quality",
+     "weight": 10,
+     "value": 1,
+     "input": "1h volume $12,852, turnover 0.45× reserve",
+     "formula": "turnover 0.05–1.5× healthy; extremes penalized (dead or wash-like)",
+     "points": 10
+    },
+    {
+     "key": "gt",
+     "label": "GeckoTerminal trust",
+     "weight": 10,
+     "value": 0.5,
+     "unknown": true,
+     "input": "gt_score unavailable (needs Analyst key token-info)",
+     "formula": "neutral 0.5 when unknown",
+     "points": 5
+    },
+    {
+     "key": "survival",
+     "label": "Survival & momentum",
+     "weight": 10,
+     "value": 0.340192949726541,
+     "input": "age 4 min; price 17% vs first seen",
+     "formula": "half age survived (3→60 min), half price vs first seen",
+     "points": 3.4
+    }
+   ],
+   "inputs": {
+    "priceUsd": 0.000016626137433372374,
+    "reserveUsd": 28434.1318,
+    "fdvUsd": 16103.93883,
+    "volumeH1": 12851.5875962626,
+    "uniqueTradersH1": 70,
+    "poolAgeMin": 3.6,
+    "enrichment": {
+     "mintAuthorityRevoked": true,
+     "freezeAuthorityRevoked": true,
+     "top10SharePct": null,
+     "holderCount": null,
+     "gtScore": null,
+     "isHoneypot": null,
+     "notes": [
+      "gt_score unavailable without Analyst key"
+     ]
+    }
+   },
+   "reasons": [
+    "mint + freeze authorities revoked"
+   ],
+   "overrides": [],
+   "seq": 1,
+   "prevHash": "0000000000000000000000000000000000000000000000000000000000000000",
+   "hash": "3182d7dea65c9bba7504d8b9d0a687b976e9a486fecbbdece21c108baf5e717c",
+   "rechecks": []
   }
  ],
  "board": [
   {
-   "pool": "MOCKPOOL3",
-   "token": "MOCKTOKEN3",
-   "symbol": "MOCK-WATCH",
-   "name": "MOCK-WATCH (mock)",
-   "dex": "pump-fun",
-   "ageMin": 95,
-   "score": 72,
-   "call": "WATCH",
-   "reserveUsd": 48000,
-   "fdvUsd": 168000,
-   "volumeH1": 18000,
-   "uniqueTradersH1": 120,
-   "priceUsd": 0.00051,
+   "pool": "ExEzcYDjcp1xaaYb3pA84MqNhRxR3VtYASvrtxrL26xb",
+   "token": "Fnwmk8D8b2uUWfuJqYDmgPNMHJsLQKGCaV5GCTtkNGn8",
+   "symbol": "GRINDOOR",
+   "name": "Cupsey The Grindoor",
+   "dex": "pumpswap",
+   "ageMin": 5,
+   "score": 62,
+   "call": "INVESTIGATE",
+   "reserveUsd": 20559.5083,
+   "fdvUsd": 12608.0271752161,
+   "volumeH1": 11455.3555983391,
+   "uniqueTradersH1": 284,
+   "priceUsd": 0.00001260802715236012,
    "priceHistory": [
     {
-     "ts": "2026-12-08T03:34:17.222Z",
-     "priceUsd": 0.0004
+     "ts": "2026-12-08T05:22:13.508Z",
+     "priceUsd": 0.000010674164893491048
     },
     {
-     "ts": "2026-12-08T03:54:17.222Z",
-     "priceUsd": 0.00042
+     "ts": "2026-12-08T05:23:20.109Z",
+     "priceUsd": 0.00001260802715236012
+    }
+   ],
+   "imageUrl": "https://assets.geckoterminal.com/mkv9m7r2ps060aw708knnmvbv0rr"
+  },
+  {
+   "pool": "28gDvEjcsXtT3AGBDQoLwZhWHnredVgaL9m2qAy2Ycgi",
+   "token": "CvvDKJPFMqMYwLc2m1Jvb2Y2RxtbCHr7VQ8E2XTzggat",
+   "symbol": "QC",
+   "name": "Quantum Cracking",
+   "dex": "pumpswap",
+   "ageMin": 8,
+   "score": 60,
+   "call": "INVESTIGATE",
+   "reserveUsd": 28434.1318,
+   "fdvUsd": 16103.93883,
+   "volumeH1": 12851.5875962626,
+   "uniqueTradersH1": 70,
+   "priceUsd": 0.000016626137433372374,
+   "priceHistory": [
+    {
+     "ts": "2026-12-08T05:18:46.903Z",
+     "priceUsd": 0.000014215213256599024
     },
     {
-     "ts": "2026-12-08T04:14:17.222Z",
-     "priceUsd": 0.00039
-    },
-    {
-     "ts": "2026-12-08T04:34:17.222Z",
-     "priceUsd": 0.00046
-    },
-    {
-     "ts": "2026-12-08T04:54:17.222Z",
-     "priceUsd": 0.00051
+     "ts": "2026-12-08T05:20:46.910Z",
+     "priceUsd": 0.000016626137433372374
     }
    ],
    "imageUrl": null
   },
   {
-   "pool": "MOCKPOOL9",
-   "token": "MOCKTOKEN9",
-   "symbol": "MOCK-TRACKING",
-   "name": "MOCK-TRACKING (mock)",
-   "dex": "raydium",
-   "ageMin": 6,
-   "score": null,
-   "call": null,
-   "reserveUsd": 9400,
-   "fdvUsd": 31000,
-   "volumeH1": 3100,
-   "uniqueTradersH1": 41,
-   "priceUsd": 0.00007,
+   "pool": "GKeNQcfa5z3Y34djy5jwU6h8xFPHBdciR4qmUePrSv9P",
+   "token": "DtX6QgY26Eu4x1KmSGxf5dmjHALvVNugZRUjDCPjV1Bt",
+   "symbol": "ZAP",
+   "name": "Zap Labs",
+   "dex": "pumpswap",
+   "ageMin": 5,
+   "score": 58,
+   "call": "INVESTIGATE",
+   "reserveUsd": 24829.8169,
+   "fdvUsd": 1724110.723,
+   "volumeH1": 13814.588105778,
+   "uniqueTradersH1": 95,
+   "priceUsd": 0.0017618634144444727,
    "priceHistory": [
     {
-     "ts": "2026-12-08T05:03:17.222Z",
-     "priceUsd": 0.00006
-    },
-    {
-     "ts": "2026-12-08T05:06:17.222Z",
-     "priceUsd": 0.00007
+     "ts": "2026-12-08T05:22:13.508Z",
+     "priceUsd": 0.0017618634144444727
     }
    ],
    "imageUrl": null
+  },
+  {
+   "pool": "B17p2aqXddBYE7zcnxvNFK8gZbJT5qB7Df4UbN9j6DMV",
+   "token": "5rZ6h7qgUfAv2saufBES6bUL6Tj12GmFF3RLhQQ6gG4w",
+   "symbol": "ALM",
+   "name": "Silo",
+   "dex": "pumpswap",
+   "ageMin": 4.2,
+   "score": 57,
+   "call": "INVESTIGATE",
+   "reserveUsd": 11906.6422,
+   "fdvUsd": 41371.28069,
+   "volumeH1": 47421.741027397,
+   "uniqueTradersH1": 441,
+   "priceUsd": 0.000041371280686397614,
+   "priceHistory": [
+    {
+     "ts": "2026-12-08T05:22:13.508Z",
+     "priceUsd": 0.000022081989485519193
+    },
+    {
+     "ts": "2026-12-08T05:23:20.109Z",
+     "priceUsd": 0.000034540327985759345
+    },
+    {
+     "ts": "2026-12-08T05:24:32.308Z",
+     "priceUsd": 0.000041371280686397614
+    }
+   ],
+   "imageUrl": null
+  },
+  {
+   "pool": "HDDugX6x3VkjCu53kxak6gxSVnjUYedzDkUiA6x5a7GA",
+   "token": "5vpGurmPQgEEyjXWXQESgVHAAmeAMX1UrSUhhBWLZ1F1",
+   "symbol": "MEMESTONK",
+   "name": "Memestonk",
+   "dex": "pumpswap",
+   "ageMin": 4.3,
+   "score": 56,
+   "call": "INVESTIGATE",
+   "reserveUsd": 10527.92,
+   "fdvUsd": 5705.989558,
+   "volumeH1": 3052.4730901845,
+   "uniqueTradersH1": 154,
+   "priceUsd": 0.0000057059895576816305,
+   "priceHistory": [
+    {
+     "ts": "2026-12-08T05:22:13.508Z",
+     "priceUsd": 0.000004948258139305815
+    },
+    {
+     "ts": "2026-12-08T05:23:20.109Z",
+     "priceUsd": 0.000005427541879252965
+    },
+    {
+     "ts": "2026-12-08T05:24:32.308Z",
+     "priceUsd": 0.0000057059895576816305
+    }
+   ],
+   "imageUrl": "https://assets.geckoterminal.com/xs9zunls1svwvp7quhilcfplcffy"
+  },
+  {
+   "pool": "E8fU9Jy9wFc8mtBszunqD6SA3awExk2iCt73PizMpRjY",
+   "token": "Hrno12yzsMzm5jJwCWA4T7KUqx3r378ieMqNqG6EsrAT",
+   "symbol": "ALM",
+   "name": "Asian Lives Matter",
+   "dex": "pumpswap",
+   "ageMin": 5,
+   "score": 55,
+   "call": "INVESTIGATE",
+   "reserveUsd": 14719.8861,
+   "fdvUsd": 10663.2251406632,
+   "volumeH1": 59522.6418681645,
+   "uniqueTradersH1": 571,
+   "priceUsd": 0.00001066322513273427,
+   "priceHistory": [
+    {
+     "ts": "2026-12-08T05:22:13.508Z",
+     "priceUsd": 0.000009681674526396763
+    },
+    {
+     "ts": "2026-12-08T05:23:20.109Z",
+     "priceUsd": 0.00001066322513273427
+    }
+   ],
+   "imageUrl": "https://assets.geckoterminal.com/lkzpatka0onuwhqcax4dv7swlct1"
+  },
+  {
+   "pool": "CggJAGyJRo6rKJJAv5NqN9mfdNEPFdnCme2qzXWGq8vN",
+   "token": "BrLwg1oV16FRZTqw3f5mBraxcypJTov7aLg1V2SRXFo3",
+   "symbol": "ALM",
+   "name": "Asian Lives Matter",
+   "dex": "pumpswap",
+   "ageMin": 6.1,
+   "score": 55,
+   "call": "INVESTIGATE",
+   "reserveUsd": 13042.6099,
+   "fdvUsd": 42805.45144,
+   "volumeH1": 47745.6977274091,
+   "uniqueTradersH1": 572,
+   "priceUsd": 0.00004399894093594788,
+   "priceHistory": [
+    {
+     "ts": "2026-12-08T05:20:46.910Z",
+     "priceUsd": 0.00003979607568983984
+    },
+    {
+     "ts": "2026-12-08T05:22:13.508Z",
+     "priceUsd": 0.00004399894093594788
+    }
+   ],
+   "imageUrl": null
+  },
+  {
+   "pool": "E53cJskJE5ffomzQF9kJCFeLCAwGc1RDZ9kJ9hWRbqST",
+   "token": "STBy1XFzsC8CBe4G4Q4R9AYthiy67WDreN2rqaSB9Ay",
+   "symbol": "GRINDOOR",
+   "name": "Cupsey The Grindoor",
+   "dex": "pumpswap",
+   "ageMin": 6,
+   "score": 55,
+   "call": "INVESTIGATE",
+   "reserveUsd": 18068.0025,
+   "fdvUsd": 9861.6021507232,
+   "volumeH1": 2338.1416817396,
+   "uniqueTradersH1": 67,
+   "priceUsd": 0.00000986160213059351,
+   "priceHistory": [
+    {
+     "ts": "2026-12-08T05:20:46.910Z",
+     "priceUsd": 0.00000986160213059351
+    }
+   ],
+   "imageUrl": "https://assets.geckoterminal.com/8y87ljv3ja6x14k3d0ffce2v361g"
+  },
+  {
+   "pool": "5ScTjozVGBRtzsEBuMp6Ds39z6AHz6Eiv8NuBMHfz9fM",
+   "token": "F4Qz8YWRFjAiCyrphNkqjhiYHMtEhsMpLSN6QWVczWwe",
+   "symbol": "Jesus",
+   "name": "So Did Jesus",
+   "dex": "pumpswap",
+   "ageMin": 4.6,
+   "score": 54,
+   "call": "INVESTIGATE",
+   "reserveUsd": 7733.951,
+   "fdvUsd": 4432.3439024323,
+   "volumeH1": 3742.1641476479,
+   "uniqueTradersH1": 143,
+   "priceUsd": 0.000004432343897667803,
+   "priceHistory": [
+    {
+     "ts": "2026-12-08T05:22:13.508Z",
+     "priceUsd": 0.0000038884008094678025
+    },
+    {
+     "ts": "2026-12-08T05:23:20.109Z",
+     "priceUsd": 0.000004335520504112511
+    },
+    {
+     "ts": "2026-12-08T05:24:32.308Z",
+     "priceUsd": 0.000004432343897667803
+    }
+   ],
+   "imageUrl": "https://assets.geckoterminal.com/ruo029mjcnzasuxcd6nxmwzd1g04"
+  },
+  {
+   "pool": "GN6xnd4raHwDVyu5q8swfhiAJUW2vWVx6hM7H4o5u11U",
+   "token": "Csk6nz4xeFrN5qnt1JQmSoLPtXa41iNfNWg8yn4ddrMz",
+   "symbol": "ALM",
+   "name": "Asian Lives Matter",
+   "dex": "pump-fun",
+   "ageMin": 8,
+   "score": 53,
+   "call": "INVESTIGATE",
+   "reserveUsd": 5077.5101,
+   "fdvUsd": 23475.65889,
+   "volumeH1": 36138.6815723367,
+   "uniqueTradersH1": 397,
+   "priceUsd": 0.000023853082987471285,
+   "priceHistory": [
+    {
+     "ts": "2026-12-08T05:18:46.903Z",
+     "priceUsd": 0.00000513521877719888
+    },
+    {
+     "ts": "2026-12-08T05:20:46.910Z",
+     "priceUsd": 0.00001123498746250284
+    },
+    {
+     "ts": "2026-12-08T05:22:13.508Z",
+     "priceUsd": 0.000014577858349937542
+    },
+    {
+     "ts": "2026-12-08T05:23:20.109Z",
+     "priceUsd": 0.000023853082987471285
+    }
+   ],
+   "imageUrl": "https://assets.geckoterminal.com/y25dl2nn0oroxj4ouea900auo7mw"
+  },
+  {
+   "pool": "7PMaHAEv7WbyhFusmQzBywxcSzUJWf1JcwMNF8hS5gb5",
+   "token": "3Av3Wh4xc7NNziAkkFYYt3cT1rBpCdPEedQkAwiWNVa8",
+   "symbol": "ALM",
+   "name": "Asian Lives Matter",
+   "dex": "pumpswap",
+   "ageMin": 7,
+   "score": 53,
+   "call": "AVOID",
+   "reserveUsd": 11592.2842,
+   "fdvUsd": 11.77872103,
+   "volumeH1": 27325.4247890526,
+   "uniqueTradersH1": 327,
+   "priceUsd": 3.004521058930059e-9,
+   "priceHistory": [
+    {
+     "ts": "2026-12-08T05:19:46.904Z",
+     "priceUsd": 0.000006449738717498903
+    },
+    {
+     "ts": "2026-12-08T05:22:13.508Z",
+     "priceUsd": 3.004521058930059e-9
+    }
+   ],
+   "imageUrl": null
+  },
+  {
+   "pool": "GaKJnmme4GN54yA73h8r5Cx5M86AM6brxMsnTZAucbMa",
+   "token": "D3pkG8Wn4TF58qDz7e2r82KnBwaDv8dV5RpMarZCsc9N",
+   "symbol": "BIZCOIN",
+   "name": "bizcoin",
+   "dex": "pumpswap",
+   "ageMin": 5.7,
+   "score": null,
+   "call": null,
+   "reserveUsd": 0.006,
+   "fdvUsd": 101.9810707,
+   "volumeH1": 65441.9108952498,
+   "uniqueTradersH1": 135,
+   "priceUsd": 1.0198107065802723e-7,
+   "priceHistory": [
+    {
+     "ts": "2026-12-08T05:20:46.910Z",
+     "priceUsd": 0.000008247731171519873
+    },
+    {
+     "ts": "2026-12-08T05:23:20.109Z",
+     "priceUsd": 1.0198107065802723e-7
+    }
+   ],
+   "imageUrl": null
+  },
+  {
+   "pool": "A5HayY8HqsxgDzomLBQanPFt4DkW1PeyX2ijRaTBZb2D",
+   "token": "5DjKZBbooVAtznAteZKuS1CcSofCaD2TPshrgJFxpump",
+   "symbol": "ALM",
+   "name": "Asian Lives Matter",
+   "dex": "pump-fun",
+   "ageMin": 9,
+   "score": null,
+   "call": null,
+   "reserveUsd": 1738.0352,
+   "fdvUsd": 2258.738726,
+   "volumeH1": 28601.5975922267,
+   "uniqueTradersH1": 321,
+   "priceUsd": 0.0000021864157036505377,
+   "priceHistory": [
+    {
+     "ts": "2026-12-08T05:17:46.896Z",
+     "priceUsd": 0.000010437388628362744
+    },
+    {
+     "ts": "2026-12-08T05:19:46.904Z",
+     "priceUsd": 0.0000021864157036505377
+    }
+   ],
+   "imageUrl": "https://assets.geckoterminal.com/0je3t3qp2negrt20vwyultjujf2g"
+  },
+  {
+   "pool": "J5rMPPbeiqHYkhCWR5jG9AgHiDfQiui2vMBMXnm6tJzV",
+   "token": "DKf9exvT5DArsjihKayZtN6p4JcpUyMLSDTMDwV3pump",
+   "symbol": "BURN",
+   "name": "Burn",
+   "dex": "pump-fun",
+   "ageMin": 6.2,
+   "score": null,
+   "call": null,
+   "reserveUsd": 4215.6131,
+   "fdvUsd": 10235.44986,
+   "volumeH1": 22407.7820579768,
+   "uniqueTradersH1": 218,
+   "priceUsd": 0.000010235449864223147,
+   "priceHistory": [
+    {
+     "ts": "2026-12-08T05:19:46.904Z",
+     "priceUsd": 0.000007312043051302024
+    },
+    {
+     "ts": "2026-12-08T05:20:46.910Z",
+     "priceUsd": 0.000006875283678284739
+    },
+    {
+     "ts": "2026-12-08T05:22:13.508Z",
+     "priceUsd": 0.000009726707768103509
+    },
+    {
+     "ts": "2026-12-08T05:23:20.109Z",
+     "priceUsd": 0.000009726707768103509
+    },
+    {
+     "ts": "2026-12-08T05:24:32.308Z",
+     "priceUsd": 0.000010235449864223147
+    }
+   ],
+   "imageUrl": "https://assets.geckoterminal.com/a6unu97xwrs3tyl37zb1r71w8mpn"
+  },
+  {
+   "pool": "3QoMeJ311LuU4dWXY2HCt29Wj376HVRUe5bnHukzYDWE",
+   "token": "3bKiQNWexxxfAYsQ9NeKLVAMUGv573f6F1PrH3CKKnR3",
+   "symbol": "ALM",
+   "name": "Asian Lives Matter",
+   "dex": "pumpswap",
+   "ageMin": 6,
+   "score": null,
+   "call": null,
+   "reserveUsd": 0.006,
+   "fdvUsd": 108.8330152088,
+   "volumeH1": 17096.3572542914,
+   "uniqueTradersH1": 170,
+   "priceUsd": 1.0883301510827968e-7,
+   "priceHistory": [
+    {
+     "ts": "2026-12-08T05:20:46.910Z",
+     "priceUsd": 0.000010543449760678076
+    },
+    {
+     "ts": "2026-12-08T05:22:13.508Z",
+     "priceUsd": 1.0883301510827968e-7
+    }
+   ],
+   "imageUrl": "https://assets.geckoterminal.com/n0yeog9yyw79cacsw2ztnl5gyo28"
+  },
+  {
+   "pool": "5wDXABgiGY3iXmXgnwrkH2zt1Hz3kUhMd154gjjnymXq",
+   "token": "4QrM9B6PZ6KnS2ASkUqjM2nqTnAbKyDxk4XuYwQGpump",
+   "symbol": "ALM",
+   "name": "Asian Lives Matter",
+   "dex": "pump-fun",
+   "ageMin": 5.9,
+   "score": null,
+   "call": null,
+   "reserveUsd": 1417.2578,
+   "fdvUsd": 1782.228172,
+   "volumeH1": 15738.2301708064,
+   "uniqueTradersH1": 158,
+   "priceUsd": 0.0000017822281723162954,
+   "priceHistory": [
+    {
+     "ts": "2026-12-08T05:20:46.910Z",
+     "priceUsd": 0.000005531718249435939
+    },
+    {
+     "ts": "2026-12-08T05:23:20.109Z",
+     "priceUsd": 0.0000017822281723162954
+    }
+   ],
+   "imageUrl": "https://assets.geckoterminal.com/vctqudnjqobjtyxavohw9l709qpd"
+  },
+  {
+   "pool": "3ks6yWn11PRrJx4wbgoUv8RctM9xaMEgnoF8wHVPTNzP",
+   "token": "UBmCDfeiS3bYX73kcnfwE1P9xHyqmSKYmWKNj7bjeRE",
+   "symbol": "梁杰财",
+   "name": "Justice for Liang Jie Cai",
+   "dex": "pump-fun",
+   "ageMin": 9.4,
+   "score": null,
+   "call": null,
+   "reserveUsd": 1578.5205,
+   "fdvUsd": 2011.168493,
+   "volumeH1": 14305.8719652794,
+   "uniqueTradersH1": 186,
+   "priceUsd": 0.0000020128734348897465,
+   "priceHistory": [
+    {
+     "ts": "2026-12-08T05:16:46.894Z",
+     "priceUsd": 0.0000071658571776917975
+    },
+    {
+     "ts": "2026-12-08T05:18:46.903Z",
+     "priceUsd": 0.0000020128734348897465
+    }
+   ],
+   "imageUrl": "https://assets.geckoterminal.com/lpi9naa1rth0p8hbrvph1zjw5usg"
+  },
+  {
+   "pool": "CCBfqYsvdpNhoKGaXxh5G4jJvT75gET3dw7sq7AMLnmn",
+   "token": "8ybDy9Ui688eUQHdyqgoLBT7K6QNBthRtLZzNgqJbonk",
+   "symbol": "CARGZILLA",
+   "name": "CHINA CARGOZILLA",
+   "dex": "pumpswap",
+   "ageMin": 7.1,
+   "score": null,
+   "call": null,
+   "reserveUsd": 379.3162,
+   "fdvUsd": 2553.40276,
+   "volumeH1": 9911.3049160582,
+   "uniqueTradersH1": 96,
+   "priceUsd": 0.00001569940496744357,
+   "priceHistory": [
+    {
+     "ts": "2026-12-08T05:19:46.904Z",
+     "priceUsd": 0.04621266247191235
+    },
+    {
+     "ts": "2026-12-08T05:22:13.508Z",
+     "priceUsd": 0.00001569940496744357
+    }
+   ],
+   "imageUrl": "https://assets.geckoterminal.com/i0kgxlpns26h9m6gqitayuvxsraw"
+  },
+  {
+   "pool": "8MtbTuEXkZtJ4ZqeE8152VDNXrARt5ShAwQWVoUvVVjz",
+   "token": "5Myw9UbmBxB2jiCLsHM9Bbb93CPnc6nnGRyTHtrjpump",
+   "symbol": "Fog",
+   "name": "The fog is coming",
+   "dex": "pump-fun",
+   "ageMin": 8.2,
+   "score": null,
+   "call": null,
+   "reserveUsd": 2354.2193,
+   "fdvUsd": 3691.11269,
+   "volumeH1": 4841.5115494695,
+   "uniqueTradersH1": 60,
+   "priceUsd": 0.0000042215201497404934,
+   "priceHistory": [
+    {
+     "ts": "2026-12-08T05:18:46.903Z",
+     "priceUsd": 0.000002783238106708082
+    },
+    {
+     "ts": "2026-12-08T05:20:46.910Z",
+     "priceUsd": 0.0000042215201497404934
+    }
+   ],
+   "imageUrl": "https://assets.geckoterminal.com/jowu0uf29ximec15323lldwr819c"
+  },
+  {
+   "pool": "DVCJMDcZvuSjPNKCP5DRQptfnTuimNcJ81c94PqwG2T9",
+   "token": "9fkK1F4HD1g9QfNJMQNptHLsHyFtpSjnWzXReeTTwYSv",
+   "symbol": "Pois",
+   "name": "Pois",
+   "dex": "pumpswap",
+   "ageMin": 4.5,
+   "score": null,
+   "call": null,
+   "reserveUsd": 1.111,
+   "fdvUsd": 0.01385659056,
+   "volumeH1": 3853.2105154486,
+   "uniqueTradersH1": 156,
+   "priceUsd": 1.385659055959117e-11,
+   "priceHistory": [
+    {
+     "ts": "2026-12-08T05:22:13.508Z",
+     "priceUsd": 0.0000038740096459359
+    },
+    {
+     "ts": "2026-12-08T05:23:20.109Z",
+     "priceUsd": 0.000004404077615331198
+    },
+    {
+     "ts": "2026-12-08T05:24:32.308Z",
+     "priceUsd": 1.385659055959117e-11
+    }
+   ],
+   "imageUrl": "https://assets.geckoterminal.com/4egwvq7fxw2stzcc16yklpvcfgu1"
+  },
+  {
+   "pool": "EWUShW96E2qU4zHNrfYXy3HuXRgZpnvQ9xH9xnafEtB1",
+   "token": "B8Sstk3zQcfytrromipWGSvWfJpSdzBT5idiGraHpump",
+   "symbol": "dоg™",
+   "name": "trademarked dоg™",
+   "dex": "pump-fun",
+   "ageMin": 9.8,
+   "score": null,
+   "call": null,
+   "reserveUsd": 1557.5365,
+   "fdvUsd": 1919.930156,
+   "volumeH1": 3409.2068039847,
+   "uniqueTradersH1": 58,
+   "priceUsd": 0.0000018846160979217215,
+   "priceHistory": [
+    {
+     "ts": "2026-12-08T05:16:46.894Z",
+     "priceUsd": 0.0000018846160979217215
+    }
+   ],
+   "imageUrl": "https://assets.geckoterminal.com/2g7lstfxi3bkez79ch76bgl5lkba"
+  },
+  {
+   "pool": "EkM4fX9PChSx8rpNEjGRd6sdQqT3HBSgZZbSs2TxqQ2L",
+   "token": "5WuazHzDLX26c8EXEbWw15RNGaP5WdL1fV9Zoq8GfAn",
+   "symbol": "ALM",
+   "name": "Asian Lives Matter",
+   "dex": "pumpswap",
+   "ageMin": 8.4,
+   "score": null,
+   "call": null,
+   "reserveUsd": 71988.3581,
+   "fdvUsd": 39148.25984,
+   "volumeH1": 2994.0281973769,
+   "uniqueTradersH1": 11,
+   "priceUsd": 0.000039147752934144154,
+   "priceHistory": [
+    {
+     "ts": "2026-12-08T05:17:46.896Z",
+     "priceUsd": 0.000039147752934144154
+    }
+   ],
+   "imageUrl": "https://assets.geckoterminal.com/sshih2r2rsugbw79o64hdkroocoo"
+  },
+  {
+   "pool": "5RgwkoiBk7BbbvXCpWeUwkSPnfbZvEwcj4KruqW69Ux2",
+   "token": "C1B8hEc2FNMSukqnvHbgqRLWc7pPqYDKAu9Jp76Dpump",
+   "symbol": "WHATUP",
+   "name": "The Boyz",
+   "dex": "pump-fun",
+   "ageMin": 2.6,
+   "score": null,
+   "call": null,
+   "reserveUsd": 1461.0539,
+   "fdvUsd": 3960.215122,
+   "volumeH1": 2905.5303525443,
+   "uniqueTradersH1": 8,
+   "priceUsd": 0.000001980107560839052,
+   "priceHistory": [
+    {
+     "ts": "2026-12-08T05:24:32.308Z",
+     "priceUsd": 0.000001980107560839052
+    }
+   ],
+   "imageUrl": "https://assets.geckoterminal.com/sqwdfxekwg24hrjh00z5uvchwzkc"
+  },
+  {
+   "pool": "A4e6uFvWvDp2Y4ps6UD1oKuMGZKQ9jJiwuqtBKPrd8Pe",
+   "token": "DUHfHiMoXZWeaeU3UDyB2rNX5eTmQHB3N4JUYxWVpump",
+   "symbol": "GT$$$$$AA",
+   "name": "GTAAAA66666666666666666",
+   "dex": "pump-fun",
+   "ageMin": 4.1,
+   "score": null,
+   "call": null,
+   "reserveUsd": 93.2504,
+   "fdvUsd": 232.7081074,
+   "volumeH1": 2464.8480542446,
+   "uniqueTradersH1": 23,
+   "priceUsd": 1.410414109696626e-8,
+   "priceHistory": [
+    {
+     "ts": "2026-12-08T05:23:20.109Z",
+     "priceUsd": 0.000001585745365899009
+    },
+    {
+     "ts": "2026-12-08T05:24:32.308Z",
+     "priceUsd": 1.410414109696626e-8
+    }
+   ],
+   "imageUrl": "https://assets.geckoterminal.com/dkmipj1vmdq01ps2hxkowv8om3bn"
+  },
+  {
+   "pool": "yN9Ciehzp8UWb8S2ifgfEQT6d8AVvnCokTvJuVRP3H3",
+   "token": "Fx6eaXq4vZEcciq7KcuoQqCujgFpe26vps2RjNRRpump",
+   "symbol": "WHATUP",
+   "name": "The Boyz",
+   "dex": "pump-fun",
+   "ageMin": 7.6,
+   "score": null,
+   "call": null,
+   "reserveUsd": 2205.8459,
+   "fdvUsd": 4089.496034,
+   "volumeH1": 2217.7956877555,
+   "uniqueTradersH1": 10,
+   "priceUsd": 0.00000117066410379624,
+   "priceHistory": [
+    {
+     "ts": "2026-12-08T05:18:46.903Z",
+     "priceUsd": 0.00000117066410379624
+    }
+   ],
+   "imageUrl": "https://assets.geckoterminal.com/2aol8ko6wul068cnxbim3ypwpvaz"
+  },
+  {
+   "pool": "8pwfJrKGTjecSjgT2uD7k822Qn9d8jkXrxkSRnuke1Zc",
+   "token": "6hYUDcacfC8Pjv64FpAf6LigUY5U95gEfo5AszDohBjq",
+   "symbol": "WAJ",
+   "name": "We are Jacky",
+   "dex": "pump-fun",
+   "ageMin": 4.7,
+   "score": null,
+   "call": null,
+   "reserveUsd": 1855.6463,
+   "fdvUsd": 2081.907493,
+   "volumeH1": 2138.3116424909,
+   "uniqueTradersH1": 8,
+   "priceUsd": 0.000002022392344457629,
+   "priceHistory": [
+    {
+     "ts": "2026-12-08T05:22:13.508Z",
+     "priceUsd": 0.000002022392344457629
+    }
+   ],
+   "imageUrl": "https://assets.geckoterminal.com/1vvj7aqwtug04kgqk143a20ontdk"
+  },
+  {
+   "pool": "3pr7eGzVxa9gUAMUJURVDuDrbUY8yfSNwDNhwTfN1PMj",
+   "token": "4EqwEvvhGmuttft3BunwKc6EYQh75AGn2pJtZkiUAS27",
+   "symbol": "JAPAN",
+   "name": "We Stand With Japan",
+   "dex": "pump-fun",
+   "ageMin": 2.8,
+   "score": null,
+   "call": null,
+   "reserveUsd": 1339.6906,
+   "fdvUsd": 1689.397567,
+   "volumeH1": 2080.605584148,
+   "uniqueTradersH1": 19,
+   "priceUsd": 0.000001689397567011966,
+   "priceHistory": [
+    {
+     "ts": "2026-12-08T05:24:32.308Z",
+     "priceUsd": 0.000001689397567011966
+    }
+   ],
+   "imageUrl": "https://assets.geckoterminal.com/0upoiasnayg7r96pcnf19dnyvyrx"
+  },
+  {
+   "pool": "iErPMrwwDkFQMDcVfQP345FzQAoxz3h4dSR2TUQ8sjn",
+   "token": "2ewdqiw9gmj9fub3CKMvfaxq2bymhj5v6d2T9CAJGvGi",
+   "symbol": "FSD",
+   "name": "Fully Sentient Driving",
+   "dex": "pump-fun",
+   "ageMin": 10.2,
+   "score": null,
+   "call": null,
+   "reserveUsd": 2730.8249,
+   "fdvUsd": 3351.770921,
+   "volumeH1": 1917.746076842,
+   "uniqueTradersH1": 19,
+   "priceUsd": 0.000003089409338252744,
+   "priceHistory": [
+    {
+     "ts": "2026-12-08T05:16:46.894Z",
+     "priceUsd": 0.000003089409338252744
+    }
+   ],
+   "imageUrl": "https://assets.geckoterminal.com/d589wrs3yjqwmne8wq3q0lx3sfsc"
+  },
+  {
+   "pool": "6bAbapb3G3pyNRtZ5JX3imS3k1JSqRXaUQt3KybJjjCC",
+   "token": "Co9VqFgsKvCVCRjDyA2a7LzBoiB5VPZ3jGGpqPLRpump",
+   "symbol": "WHATUP",
+   "name": "The Boyz",
+   "dex": "pump-fun",
+   "ageMin": 3.9,
+   "score": null,
+   "call": null,
+   "reserveUsd": 3422.1605,
+   "fdvUsd": 10138.594688,
+   "volumeH1": 1798.3578300183,
+   "uniqueTradersH1": 7,
+   "priceUsd": 0.000023085588496789643,
+   "priceHistory": [
+    {
+     "ts": "2026-12-08T05:23:20.109Z",
+     "priceUsd": 0.000023085588496789643
+    }
+   ],
+   "imageUrl": "https://assets.geckoterminal.com/vwdkl7k8at3li3xxzama3tlb8yiz"
+  },
+  {
+   "pool": "2Vw5vGbptSC21K6zKdCgxqf9om5erFcYKaCAAvhRMeGc",
+   "token": "5h87qsVePfDqmn7ZwBiwaaCkCZM5vzMaayE15Lgnpump",
+   "symbol": "ALM",
+   "name": "Asian Lives Matter",
+   "dex": "pump-fun",
+   "ageMin": 8,
+   "score": null,
+   "call": null,
+   "reserveUsd": 1401.494,
+   "fdvUsd": 1768.675466,
+   "volumeH1": 1640.4972204217,
+   "uniqueTradersH1": 9,
+   "priceUsd": 0.000001789578259829168,
+   "priceHistory": [
+    {
+     "ts": "2026-12-08T05:18:46.903Z",
+     "priceUsd": 0.000001789578259829168
+    }
+   ],
+   "imageUrl": "https://assets.geckoterminal.com/xpuldyyrwkzfair3urltjm429z3k"
+  },
+  {
+   "pool": "CVq4rGZvdyjoG9GMojvYEN95bzjLiDwkVxaMxz7oM1Cr",
+   "token": "ExTFLUHiAkLfNLVqsSqmYEenYpmJmhAXi7u57M5Gpump",
+   "symbol": "ALM",
+   "name": "Asian Lives Matter",
+   "dex": "pump-fun",
+   "ageMin": 6.2,
+   "score": null,
+   "call": null,
+   "reserveUsd": 1440.4565,
+   "fdvUsd": 1797.368416,
+   "volumeH1": 1628.2975043792,
+   "uniqueTradersH1": 16,
+   "priceUsd": 0.000001821693746877823,
+   "priceHistory": [
+    {
+     "ts": "2026-12-08T05:19:46.904Z",
+     "priceUsd": 0.0000024961416604335085
+    },
+    {
+     "ts": "2026-12-08T05:20:46.910Z",
+     "priceUsd": 0.000001821693746877823
+    }
+   ],
+   "imageUrl": "https://assets.geckoterminal.com/id6hnxrbgy0qfi2vmre8xthxt3sw"
+  },
+  {
+   "pool": "EQ2NVCL8qxmacXPAXKTSE5RAMLfWRrSj1m9ceyiXmAf5",
+   "token": "7juv7ggkvHEJmx4MdrXic8pEny1Kn4MYTFW2pcULAqcs",
+   "symbol": "USAID",
+   "name": "The Usaid Files",
+   "dex": "pump-fun",
+   "ageMin": 5.7,
+   "score": null,
+   "call": null,
+   "reserveUsd": 3256.4015,
+   "fdvUsd": 4221.811482,
+   "volumeH1": 1464.6335429556,
+   "uniqueTradersH1": 18,
+   "priceUsd": 0.00000422789769821759,
+   "priceHistory": [
+    {
+     "ts": "2026-12-08T05:20:46.910Z",
+     "priceUsd": 0.00000422789769821759
+    }
+   ],
+   "imageUrl": "https://assets.geckoterminal.com/3hbjhv39xj3kiohvqqp0svbarf49"
+  },
+  {
+   "pool": "Hvtr2p7quZz64DpFLzUHsttZQWadKDLrgyqXsNZFwifJ",
+   "token": "85SoXPNothhV7wWsKQeF4bSmwCzmH1p7c4oczQt9e1yt",
+   "symbol": "biz",
+   "name": "bizcoin",
+   "dex": "pump-fun",
+   "ageMin": 7.1,
+   "score": null,
+   "call": null,
+   "reserveUsd": 1352.3227,
+   "fdvUsd": 1776.858483,
+   "volumeH1": 1439.320354112,
+   "uniqueTradersH1": 7,
+   "priceUsd": 0.00000177685848318396,
+   "priceHistory": [
+    {
+     "ts": "2026-12-08T05:19:46.904Z",
+     "priceUsd": 0.00000177685848318396
+    }
+   ],
+   "imageUrl": "https://assets.geckoterminal.com/8z9xymgq0xn219drkpn9d9xaplay"
+  },
+  {
+   "pool": "75AmAyHQSbL3RyXxp4d2bfMAnfqAx96RPevUZCFLg7X9",
+   "token": "Csk6nz4xeFrN5qnt1JQmSoLPtXa41iNfNWg8yn4ddrMz",
+   "symbol": "ALM",
+   "name": "Asian Lives Matter",
+   "dex": "pumpswap",
+   "ageMin": 2.3,
+   "score": null,
+   "call": null,
+   "reserveUsd": 8706.5243,
+   "fdvUsd": 21171.77936,
+   "volumeH1": 1343.8109444672,
+   "uniqueTradersH1": 39,
+   "priceUsd": 0.000021171779357620033,
+   "priceHistory": [
+    {
+     "ts": "2026-12-08T05:24:32.308Z",
+     "priceUsd": 0.000021171779357620033
+    }
+   ],
+   "imageUrl": "https://assets.geckoterminal.com/y25dl2nn0oroxj4ouea900auo7mw"
+  },
+  {
+   "pool": "HqKQtsEqK2barc5rSmEVABaK1pJehNnwyXK3HCNgrG3p",
+   "token": "32gJqWitrZihaVWmB2J3nDS5131BE4Nq6Srbbz9qbRCr",
+   "symbol": "SURVIVE",
+   "name": "Adapt Or Die",
+   "dex": "pump-fun",
+   "ageMin": 9.6,
+   "score": null,
+   "call": null,
+   "reserveUsd": 1710.6727,
+   "fdvUsd": 2210.346787,
+   "volumeH1": 1290.5004973289,
+   "uniqueTradersH1": 7,
+   "priceUsd": 0.000002205936723503783,
+   "priceHistory": [
+    {
+     "ts": "2026-12-08T05:16:46.894Z",
+     "priceUsd": 0.000002205936723503783
+    }
+   ],
+   "imageUrl": "https://assets.geckoterminal.com/xr7uiw1riogxsgmbr2nkmmnu9guw"
+  },
+  {
+   "pool": "9aV8ifNkTZtF7PEq6f5LjxFz1RPY4wqBVvG6f6osGqaX",
+   "token": "aZUSQRpvxCScNXa61sQmMqvcSKLxH5ivUxMMdZLpump",
+   "symbol": "🌙 BUCK",
+   "name": "MOON BUCK$",
+   "dex": "pump-fun",
+   "ageMin": 9,
+   "score": null,
+   "call": null,
+   "reserveUsd": 53.562,
+   "fdvUsd": 88.51327794,
+   "volumeH1": 1203.2776454415,
+   "uniqueTradersH1": 17,
+   "priceUsd": 4.425663897358627e-8,
+   "priceHistory": [
+    {
+     "ts": "2026-12-08T05:17:46.896Z",
+     "priceUsd": 4.425663897358627e-8
+    }
+   ],
+   "imageUrl": "https://assets.geckoterminal.com/qae4vz18cs27eveaqwjfku62vrgq"
+  },
+  {
+   "pool": "4MFk37Astq3qKffSSm61fwrV1MVCAKTugYr9Wyr2jWJu",
+   "token": "DPoESAdm4p8vRUQki9YYYV5gTEji7UE95bKRxu4pump",
+   "symbol": "CURYET",
+   "name": "Cursed Yeti",
+   "dex": "pump-fun",
+   "ageMin": 6,
+   "score": null,
+   "call": null,
+   "reserveUsd": 214.623,
+   "fdvUsd": 593.3835134,
+   "volumeH1": 1128.1471353907,
+   "uniqueTradersH1": 21,
+   "priceUsd": 2.966917567183626e-7,
+   "priceHistory": [
+    {
+     "ts": "2026-12-08T05:20:46.910Z",
+     "priceUsd": 2.966917567183626e-7
+    }
+   ],
+   "imageUrl": "https://assets.geckoterminal.com/va9ed8ose34fdr07o837k2aewfsy"
+  },
+  {
+   "pool": "CVsJqrzK7m328qMfEvrU9hX8h6eTiMKdQobU53Xtn53t",
+   "token": "CuouAyegyTpLzxmt6k2WACB3ysrf5gqWB5TGaqDdczjE",
+   "symbol": "ECC",
+   "name": "Elliptic Curved Cock",
+   "dex": "pump-fun",
+   "ageMin": 3.5,
+   "score": null,
+   "call": null,
+   "reserveUsd": 3749.8867,
+   "fdvUsd": 3220.643351,
+   "volumeH1": 1126.3038191931,
+   "uniqueTradersH1": 7,
+   "priceUsd": 0.000003220643350547001,
+   "priceHistory": [
+    {
+     "ts": "2026-12-08T05:23:20.109Z",
+     "priceUsd": 0.000003220643350547001
+    }
+   ],
+   "imageUrl": "https://assets.geckoterminal.com/d39co69ezffr3cnq78zxn1zzl1r2"
+  },
+  {
+   "pool": "DhBdLzh1zaD9w2eejPzRq4pkSQwmRayQu7RTps2YsicK",
+   "token": "7QxupRaKvhNukRkzeM6oBpFazZKjGfaw7AZHBxpqpump",
+   "symbol": "GAMBA",
+   "name": "Goomba Gamble",
+   "dex": "pump-fun",
+   "ageMin": 2.8,
+   "score": null,
+   "call": null,
+   "reserveUsd": 538.5522,
+   "fdvUsd": 1434.5877084,
+   "volumeH1": 1027.5475086509,
+   "uniqueTradersH1": 9,
+   "priceUsd": 0.0000012519892040179048,
+   "priceHistory": [
+    {
+     "ts": "2026-12-08T05:24:32.308Z",
+     "priceUsd": 0.0000012519892040179048
+    }
+   ],
+   "imageUrl": "https://assets.geckoterminal.com/grvhvxzx1qa0hywa0q2n2zimaj90"
+  },
+  {
+   "pool": "3btvZ53MoiPKFGYkGb2osuogNHhoRhjRCxnec7yPqnBo",
+   "token": "F7Q9gE8xGAaZaWsKBFR1Rgsi98vFWAWeoHjZ46nrpump",
+   "symbol": "100",
+   "name": "100k",
+   "dex": "pump-fun",
+   "ageMin": 8.1,
+   "score": null,
+   "call": null,
+   "reserveUsd": 650.7224,
+   "fdvUsd": 3137.962262,
+   "volumeH1": 957.0329753836,
+   "uniqueTradersH1": 13,
+   "priceUsd": 0.000001775089480058907,
+   "priceHistory": [
+    {
+     "ts": "2026-12-08T05:18:46.903Z",
+     "priceUsd": 0.000001775089480058907
+    }
+   ],
+   "imageUrl": "https://assets.geckoterminal.com/fjvmupsq3ug062uaz12qr9r8h3nd"
+  },
+  {
+   "pool": "GrM7aFan4MPWDUrdfnGr6M269UpXVkLmrsRJBQfjvDxi",
+   "token": "HJiaSS2n7pH2Zctqsion93NYmzNT5euEugMLHcdgpump",
+   "symbol": "Apu",
+   "name": "Apu",
+   "dex": "pump-fun",
+   "ageMin": 4.6,
+   "score": null,
+   "call": null,
+   "reserveUsd": 1373.6512,
+   "fdvUsd": 1732.284765,
+   "volumeH1": 937.4234478524,
+   "uniqueTradersH1": 15,
+   "priceUsd": 0.000001678434501830761,
+   "priceHistory": [
+    {
+     "ts": "2026-12-08T05:22:13.508Z",
+     "priceUsd": 0.0000018784049457996335
+    },
+    {
+     "ts": "2026-12-08T05:23:20.109Z",
+     "priceUsd": 0.000001678434501830761
+    }
+   ],
+   "imageUrl": "https://assets.geckoterminal.com/x4sd159g7kfufrsqopimogojlwaf"
+  },
+  {
+   "pool": "5KLAQVDsVXFEakPGb1nLePUCKkGohudXe7f86uGF1JGd",
+   "token": "CGKgJ6wReA4SdRqyHCdcrgBwMBKfjFL11pTiNz7RyT2a",
+   "symbol": "BULLMAS",
+   "name": "Bullmas",
+   "dex": "pump-fun",
+   "ageMin": 7.7,
+   "score": null,
+   "call": null,
+   "reserveUsd": 1471.5494,
+   "fdvUsd": 1765.459236,
+   "volumeH1": 906.1684986614,
+   "uniqueTradersH1": 19,
+   "priceUsd": 0.0000017596245409340325,
+   "priceHistory": [
+    {
+     "ts": "2026-12-08T05:18:46.903Z",
+     "priceUsd": 0.0000017596245409340325
+    }
+   ],
+   "imageUrl": "https://assets.geckoterminal.com/kb2hsgzzsbifbzwp2vioz5qwmdcr"
+  },
+  {
+   "pool": "B3SC5UpthT4qarctyBmXNVcHgsUcRnAg82jq8FMLBkPr",
+   "token": "EjYfpdrcYykXMu6eae3gKi9erKbU5MtkzJj6wpRbpump",
+   "symbol": "WHATUP",
+   "name": "The Boyz",
+   "dex": "pump-fun",
+   "ageMin": 6.1,
+   "score": null,
+   "call": null,
+   "reserveUsd": 552.1005,
+   "fdvUsd": 1362.4605706,
+   "volumeH1": 894.3579480701,
+   "uniqueTradersH1": 7,
+   "priceUsd": 4.0673748763780924e-7,
+   "priceHistory": [
+    {
+     "ts": "2026-12-08T05:20:46.910Z",
+     "priceUsd": 4.0673748763780924e-7
+    }
+   ],
+   "imageUrl": "https://assets.geckoterminal.com/ua7dy9j3gb0ib2kh60yuur2ft6v8"
+  },
+  {
+   "pool": "79Ug5FoyLUww1u3XEddjZevmxTKe7tcUAnNcHMXFgzcV",
+   "token": "HDT58D8k51duNrimxyVjL5ePRBnmZ7bcfikGKNBTpump",
+   "symbol": "RUFLOON",
+   "name": "RUFLOON",
+   "dex": "pump-fun",
+   "ageMin": 10.1,
+   "score": null,
+   "call": null,
+   "reserveUsd": 1432.1677,
+   "fdvUsd": 1789.803281,
+   "volumeH1": 864.1298604291,
+   "uniqueTradersH1": 31,
+   "priceUsd": 0.0000018141580542813443,
+   "priceHistory": [
+    {
+     "ts": "2026-12-08T05:16:46.894Z",
+     "priceUsd": 0.0000018141580542813443
+    }
+   ],
+   "imageUrl": "https://assets.geckoterminal.com/wuxsi5wraihrjm0g1tys6pn0qlxj"
+  },
+  {
+   "pool": "D7j8eokA5RqUjuEraMGEsA4C2c9fQQhbRUwesDnRPToD",
+   "token": "2AmNbT1Ujmnh5Fu7k84ToqxrzS7u6VjEL8uQ8rqH84dk",
+   "symbol": "SANTAHAT",
+   "name": "Santa Hat",
+   "dex": "meteora-dbc",
+   "ageMin": 7.7,
+   "score": null,
+   "call": null,
+   "reserveUsd": 22549.1289,
+   "fdvUsd": 23122.61548,
+   "volumeH1": 855.8316415458,
+   "uniqueTradersH1": 6,
+   "priceUsd": 0.00002312261547662405,
+   "priceHistory": [
+    {
+     "ts": "2026-12-08T05:18:46.903Z",
+     "priceUsd": 0.00002312261547662405
+    }
+   ],
+   "imageUrl": null
+  },
+  {
+   "pool": "DckHAz4eYi1MysyRhVpHDtyKJhdKtqNzKK6zfUqA64ki",
+   "token": "HsjyDa1UggTUqZU1WpzDGjCB9oJapeohpoqwLX6spump",
+   "symbol": "STENKS",
+   "name": "STENKS",
+   "dex": "pump-fun",
+   "ageMin": 9,
+   "score": null,
+   "call": null,
+   "reserveUsd": 1105.1313,
+   "fdvUsd": 2801.465454,
+   "volumeH1": 854.4970323941,
+   "uniqueTradersH1": 9,
+   "priceUsd": 0.0000014007327265443278,
+   "priceHistory": [
+    {
+     "ts": "2026-12-08T05:17:46.896Z",
+     "priceUsd": 0.0000014007327265443278
+    }
+   ],
+   "imageUrl": "https://assets.geckoterminal.com/z0xhw8kmdxhqp2zjs8tem4r8iuqa"
+  },
+  {
+   "pool": "DFFvFFHrGrviwf7AYYqEJzGyM9n3j2Kad4aS9Jzs4R9W",
+   "token": "9ocfWB7LMQAA7DmyBg3kM3y2U4U5fPTp23UPVb2ppump",
+   "symbol": "Ponk",
+   "name": "Ponk",
+   "dex": "pump-fun",
+   "ageMin": 2.4,
+   "score": null,
+   "call": null,
+   "reserveUsd": 2107.5883,
+   "fdvUsd": 2669.89992,
+   "volumeH1": 823.5132870878,
+   "uniqueTradersH1": 32,
+   "priceUsd": 0.000002682797697272217,
+   "priceHistory": [
+    {
+     "ts": "2026-12-08T05:24:32.308Z",
+     "priceUsd": 0.000002682797697272217
+    }
+   ],
+   "imageUrl": "https://assets.geckoterminal.com/2yow7bagfjhlufefzntvzpy6hkqy"
+  },
+  {
+   "pool": "Fagcj1Rs2GuC7MDXVUinfRbb9poS3v5aPNphtFkust3i",
+   "token": "AnntZx1v5S7yJSXy5UDsHR6hHC3f19fbk7QNkqDBpump",
+   "symbol": "WHATUP",
+   "name": "The Boyz",
+   "dex": "pump-fun",
+   "ageMin": 6.9,
+   "score": null,
+   "call": null,
+   "reserveUsd": 698.0086,
+   "fdvUsd": 1796.4555874,
+   "volumeH1": 811.9162318245,
+   "uniqueTradersH1": 4,
+   "priceUsd": 9.602763459327467e-7,
+   "priceHistory": [
+    {
+     "ts": "2026-12-08T05:19:46.904Z",
+     "priceUsd": 9.602763459327467e-7
+    }
+   ],
+   "imageUrl": "https://assets.geckoterminal.com/gxwk2vm5p72i1b47yof751oxy93c"
+  },
+  {
+   "pool": "AZw9Pft5bprQhsqcK7cGaXkyPmionpwhet29N8DpdRkw",
+   "token": "65mLJZFbBfGJTHTvMw1hxV4A2fB9qbGsLQ9Rvro18kX4",
+   "symbol": "ballhog",
+   "name": "BALLHOG",
+   "dex": "meteora-dbc",
+   "ageMin": 2.7,
+   "score": null,
+   "call": null,
+   "reserveUsd": 22028.0237,
+   "fdvUsd": 22310.90828,
+   "volumeH1": 787.6434731644,
+   "uniqueTradersH1": 6,
+   "priceUsd": 0.000022310908277975466,
+   "priceHistory": [
+    {
+     "ts": "2026-12-08T05:24:32.308Z",
+     "priceUsd": 0.000022310908277975466
+    }
+   ],
+   "imageUrl": "https://assets.geckoterminal.com/ev6c3wggo15a06kbgjn7chy52nal"
+  },
+  {
+   "pool": "AqQh5phSju29jGdufu9rrVFgcDnP31g8DBfAkb3n91Fe",
+   "token": "8vfgyXZWgyHkhsUHd3pjvhCro2wYTdy2khtnRVB4pump",
+   "symbol": "🌙 BUCK",
+   "name": "MOON BUCK$",
+   "dex": "pump-fun",
+   "ageMin": 7.8,
+   "score": null,
+   "call": null,
+   "reserveUsd": 11781.5175,
+   "fdvUsd": 15294.575722,
+   "volumeH1": 785.1759282684,
+   "uniqueTradersH1": 11,
+   "priceUsd": 0.00001145878120710893,
+   "priceHistory": [
+    {
+     "ts": "2026-12-08T05:18:46.903Z",
+     "priceUsd": 0.00001145878120710893
+    }
+   ],
+   "imageUrl": "https://assets.geckoterminal.com/od98pofi613bcwpw4rq8r25w1227"
+  },
+  {
+   "pool": "2Vmw3EN9hd1cZzgeX4xBUdhffmF79uudQugvbdvbWUWH",
+   "token": "Cv1pane2KDz9ZCRdJEEjW9BsXpqArXZGBnGs9Tbim9hz",
+   "symbol": "GRINDOOR",
+   "name": "Cupsey The Grindoor",
+   "dex": "meteora-dbc",
+   "ageMin": 5.1,
+   "score": null,
+   "call": null,
+   "reserveUsd": 30067.1287,
+   "fdvUsd": 31780.41739,
+   "volumeH1": 711.0485454946,
+   "uniqueTradersH1": 24,
+   "priceUsd": 0.000033664658712295337,
+   "priceHistory": [
+    {
+     "ts": "2026-12-08T05:22:13.508Z",
+     "priceUsd": 0.000033664658712295337
+    }
+   ],
+   "imageUrl": null
+  },
+  {
+   "pool": "C9mXjNoNPMYm1voxmtb2fJMeEkJQ1T1me3LxEtiTGzHX",
+   "token": "Egf8nqAFFLucd6ZqAggf4UdV1pxuL3ASYaLm7Btopump",
+   "symbol": "Bottom",
+   "name": "Bottom is in",
+   "dex": "pump-fun",
+   "ageMin": 8.9,
+   "score": null,
+   "call": null,
+   "reserveUsd": 1456.1504,
+   "fdvUsd": 1745.201427,
+   "volumeH1": 696.2632087572,
+   "uniqueTradersH1": 5,
+   "priceUsd": 0.0000016986223711667362,
+   "priceHistory": [
+    {
+     "ts": "2026-12-08T05:17:46.896Z",
+     "priceUsd": 0.0000016986223711667362
+    }
+   ],
+   "imageUrl": "https://assets.geckoterminal.com/a9nugoac8hklc4wm9vl9tpu7d158"
+  },
+  {
+   "pool": "14V2rVSC55BWNcvMG2obz3YiZnRKTBU9cytAFouTK6oY",
+   "token": "97A9Zxdk9o4B1sxxgtF8vFpEZMfpFjzrvmMUNyS4LRQ6",
+   "symbol": "ALM",
+   "name": "Asian Lives Matter",
+   "dex": "pump-fun",
+   "ageMin": 8.4,
+   "score": null,
+   "call": null,
+   "reserveUsd": 2089.218,
+   "fdvUsd": 2834.297874,
+   "volumeH1": 648.9167781094,
+   "uniqueTradersH1": 8,
+   "priceUsd": 0.0000028342978739665056,
+   "priceHistory": [
+    {
+     "ts": "2026-12-08T05:17:46.896Z",
+     "priceUsd": 0.0000028342978739665056
+    }
+   ],
+   "imageUrl": "https://assets.geckoterminal.com/xk5c4li5hjh4lwuxe9jo3yyxess6"
+  },
+  {
+   "pool": "3YNqtccYu8TbsYXYzXM7jqVn8HCfHUXtDeE1X8UBiax5",
+   "token": "7Z5qCAgnKtSJj8GAAjdbJXutjr4xtCpWnotLfubTQJJD",
+   "symbol": "Levent",
+   "name": "The Quant",
+   "dex": "meteora-dbc",
+   "ageMin": 2.5,
+   "score": null,
+   "call": null,
+   "reserveUsd": 55341.3463,
+   "fdvUsd": 60114.10886,
+   "volumeH1": 623.4035063496,
+   "uniqueTradersH1": 2,
+   "priceUsd": 0.000060114108856093574,
+   "priceHistory": [
+    {
+     "ts": "2026-12-08T05:24:32.308Z",
+     "priceUsd": 0.000060114108856093574
+    }
+   ],
+   "imageUrl": null
+  },
+  {
+   "pool": "5t9bj4fvetM2keGn1eMytVpgBEW4QUZ8Gx36ZWJUWFDb",
+   "token": "DotJBtze6m5Vd39kHGDrFMHNwdU8oQACFJ9DnMUepump",
+   "symbol": "Murica",
+   "name": "Patriotic InuRocket",
+   "dex": "pump-fun",
+   "ageMin": 8.1,
+   "score": null,
+   "call": null,
+   "reserveUsd": 17.9395,
+   "fdvUsd": 32.53069492,
+   "volumeH1": 615.5020746653,
+   "uniqueTradersH1": 16,
+   "priceUsd": 1.9587210589471066e-8,
+   "priceHistory": [
+    {
+     "ts": "2026-12-08T05:18:46.903Z",
+     "priceUsd": 1.9587210589471066e-8
+    }
+   ],
+   "imageUrl": "https://assets.geckoterminal.com/ufznjozwhe4osu5hfu85uiykg7g1"
+  },
+  {
+   "pool": "5oS2ZdiHyHKiJV55fN4CW2e7c1Td4ajb7sVADr5s2v3H",
+   "token": "DQfWHDtpuvZXFRRzWKx4ywjBtZhyuw7s5TRoZ15cpump",
+   "symbol": "CHRISTMAS",
+   "name": "Christmas Coin",
+   "dex": "pump-fun",
+   "ageMin": 2.9,
+   "score": null,
+   "call": null,
+   "reserveUsd": 1359.1964,
+   "fdvUsd": 1714.561171,
+   "volumeH1": 572.3273903182,
+   "uniqueTradersH1": 15,
+   "priceUsd": 0.0000017145611711325894,
+   "priceHistory": [
+    {
+     "ts": "2026-12-08T05:24:32.308Z",
+     "priceUsd": 0.0000017145611711325894
+    }
+   ],
+   "imageUrl": "https://assets.geckoterminal.com/z6n1b3wsczm6sdc75o5nmr9giqif"
+  },
+  {
+   "pool": "HqRgAnAac5Up4b7CLM17hC6zvsf7cHaXDpuj1rRV7LHg",
+   "token": "FiieVdbQEewtkFqFHqJ3YRH842mX1XoYGeDDHcBQpump",
+   "symbol": "RUFLOON",
+   "name": "RUFLOON",
+   "dex": "pump-fun",
+   "ageMin": 4.6,
+   "score": null,
+   "call": null,
+   "reserveUsd": 1782.0531,
+   "fdvUsd": 2318.620081,
+   "volumeH1": 565.1245050474,
+   "uniqueTradersH1": 38,
+   "priceUsd": 0.00000219765557147591,
+   "priceHistory": [
+    {
+     "ts": "2026-12-08T05:22:13.508Z",
+     "priceUsd": 0.000002390984194260304
+    },
+    {
+     "ts": "2026-12-08T05:23:20.109Z",
+     "priceUsd": 0.00000219765557147591
+    }
+   ],
+   "imageUrl": "https://assets.geckoterminal.com/ecay24o11i6wf1fcdkpx5f8suu9x"
+  },
+  {
+   "pool": "ACE4QBL8ZZAp7Lb1nRdVd2AZfXWwmbP58fDNKUVw6deD",
+   "token": "H8U4rrunxKp4MLpdbCPSSjPKjkecovvUJLxQschTpump",
+   "symbol": "Mike",
+   "name": "MikeInu",
+   "dex": "pump-fun",
+   "ageMin": 4.2,
+   "score": null,
+   "call": null,
+   "reserveUsd": 912.8758,
+   "fdvUsd": 2635.061942,
+   "volumeH1": 494.215152223,
+   "uniqueTradersH1": 9,
+   "priceUsd": 0.0000013175309707155857,
+   "priceHistory": [
+    {
+     "ts": "2026-12-08T05:22:13.508Z",
+     "priceUsd": 6.472859798045973e-7
+    },
+    {
+     "ts": "2026-12-08T05:23:20.109Z",
+     "priceUsd": 0.0000013175309707155857
+    }
+   ],
+   "imageUrl": "https://assets.geckoterminal.com/mmfvqufc0rgwwpam3x3qg21a1p76"
+  },
+  {
+   "pool": "6XZeFJE7XHX7XheNs2kXGdnnZZZkg4F6sLvm88ogT616",
+   "token": "DkoDy5At838CsADhFSro6CifDZ1HRf9QhfSHdj7Mpump",
+   "symbol": "GT$$$$$AA",
+   "name": "GTAAAA66666666666666666",
+   "dex": "pump-fun",
+   "ageMin": 2.3,
+   "score": null,
+   "call": null,
+   "reserveUsd": 2175.5281,
+   "fdvUsd": 8060.969282,
+   "volumeH1": 477.6369726924,
+   "uniqueTradersH1": 10,
+   "priceUsd": 0.000004030484641125504,
+   "priceHistory": [
+    {
+     "ts": "2026-12-08T05:24:32.308Z",
+     "priceUsd": 0.000004030484641125504
+    }
+   ],
+   "imageUrl": "https://assets.geckoterminal.com/88s18swfvte5m3o3al44qw3d3lwj"
+  },
+  {
+   "pool": "8fuvY3dpGusmwdxKCe47sfsx8PnWSPg7H76SU9Cfsy2b",
+   "token": "GXMLF828akCsrijiMM7TV3uS2migNe6sVJiHDAuVYYxM",
+   "symbol": "SATINU",
+   "name": "Satoshi Inu",
+   "dex": "pumpswap",
+   "ageMin": 4,
+   "score": null,
+   "call": null,
+   "reserveUsd": 9973.3066,
+   "fdvUsd": 5168.205218,
+   "volumeH1": 475.2482413394,
+   "uniqueTradersH1": 42,
+   "priceUsd": 0.000005304840391081855,
+   "priceHistory": [
+    {
+     "ts": "2026-12-08T05:23:20.109Z",
+     "priceUsd": 0.000005304840391081855
+    }
+   ],
+   "imageUrl": "https://assets.geckoterminal.com/58t81askbpn6ngz66jhsgz2t9uub"
+  },
+  {
+   "pool": "HTEG6KhdosMkbSEGJXi5yuSPaQTDKs4F4uyh459R2Am2",
+   "token": "4DGLtpY7WY62DpTtUuHCDyd9z2okDWPiuB4uVn1epump",
+   "symbol": "LTN",
+   "name": "LTN",
+   "dex": "pump-fun",
+   "ageMin": 8,
+   "score": null,
+   "call": null,
+   "reserveUsd": 2674.9231,
+   "fdvUsd": 15547.874542,
+   "volumeH1": 462.8450207232,
+   "uniqueTradersH1": 17,
+   "priceUsd": 0.0000032901465097687977,
+   "priceHistory": [
+    {
+     "ts": "2026-12-08T05:18:46.903Z",
+     "priceUsd": 0.0000032901465097687977
+    }
+   ],
+   "imageUrl": "https://assets.geckoterminal.com/f0cj1l6hvjsbz22352ng11c2o8g0"
+  },
+  {
+   "pool": "7M7zee96gqFkVm2xPV2rZiYP8yLac19mKDpA1Xco1i8",
+   "token": "DzJQHXq2btFVhyhAadDVQN3xktbJgrNSFCE9XbH5pump",
+   "symbol": "GT$$$$$AA",
+   "name": "GTAAAA66666666666666666",
+   "dex": "pump-fun",
+   "ageMin": 6.8,
+   "score": null,
+   "call": null,
+   "reserveUsd": 36.1647,
+   "fdvUsd": 55.220242,
+   "volumeH1": 446.1074845047,
+   "uniqueTradersH1": 16,
+   "priceUsd": 9.264853743983192e-9,
+   "priceHistory": [
+    {
+     "ts": "2026-12-08T05:19:46.904Z",
+     "priceUsd": 9.264853743983192e-9
+    }
+   ],
+   "imageUrl": "https://assets.geckoterminal.com/hj4ohl8rtkcd0ld1aizvgdbsghg2"
+  },
+  {
+   "pool": "8Vi98cswKqqokCC2puZwp6QGdxvmgerWs87BXLXpTd7M",
+   "token": "5pPL9ojicii9V2jJ5EDhbU49bpdiMLXrjjpMS3cFpump",
+   "symbol": "P521",
+   "name": "P521",
+   "dex": "pump-fun",
+   "ageMin": 3.6,
+   "score": null,
+   "call": null,
+   "reserveUsd": 2661.7873,
+   "fdvUsd": 4027.439746,
+   "volumeH1": 444.6365333352,
+   "uniqueTradersH1": 1,
+   "priceUsd": 0.0000033874427623195744,
+   "priceHistory": [
+    {
+     "ts": "2026-12-08T05:23:20.109Z",
+     "priceUsd": 0.0000033874427623195744
+    }
+   ],
+   "imageUrl": "https://assets.geckoterminal.com/a4rq6x3k8korq3xyb26ic8yefqqt"
+  },
+  {
+   "pool": "J9rTA2LZCqm5uQU6VJugR28HemYiT1DfhkVZLTSiYjXD",
+   "token": "Et53sJ1htXcAqs2ASTdnkeQ89AkCX4WEt4KGuRGYpump",
+   "symbol": "SWEEN",
+   "name": "Sydney Sweeny",
+   "dex": "pump-fun",
+   "ageMin": 4.6,
+   "score": null,
+   "call": null,
+   "reserveUsd": 48.0923,
+   "fdvUsd": 94.06043644,
+   "volumeH1": 428.4730314095,
+   "uniqueTradersH1": 18,
+   "priceUsd": 3.652085308367337e-8,
+   "priceHistory": [
+    {
+     "ts": "2026-12-08T05:22:13.508Z",
+     "priceUsd": 4.7870657012165424e-8
+    },
+    {
+     "ts": "2026-12-08T05:23:20.109Z",
+     "priceUsd": 3.652085308367337e-8
+    }
+   ],
+   "imageUrl": "https://assets.geckoterminal.com/hvz6t0fcnkqr9rqy9o4vviuyc5rp"
+  },
+  {
+   "pool": "A2BB7zC6nG9d1KsVYap7ki1XzFbyAH1izbcUcYdXx7Dd",
+   "token": "4nbj9up3C5CsskedJnmGtMbXV7QS6EGe9dBUH9PahdsR",
+   "symbol": "CAPYCO",
+   "name": "CapybaraCountry",
+   "dex": "bags-fm",
+   "ageMin": 6.4,
+   "score": null,
+   "call": null,
+   "reserveUsd": 84893.9418,
+   "fdvUsd": 84928.50481,
+   "volumeH1": 400.4380928284,
+   "uniqueTradersH1": 8,
+   "priceUsd": 0.00008492850480763569,
+   "priceHistory": [
+    {
+     "ts": "2026-12-08T05:19:46.904Z",
+     "priceUsd": 0.00007980169493392589
+    },
+    {
+     "ts": "2026-12-08T05:20:46.910Z",
+     "priceUsd": 0.00008492850480763569
+    }
+   ],
+   "imageUrl": "https://assets.geckoterminal.com/ete2x1p2te5zbpab0k7zabie83cd"
+  },
+  {
+   "pool": "9iGf7YcJhqpRMuSayirP9DxUM9yRnS9fwK2rM3QR8zdz",
+   "token": "CdfjLnvGNQDpNhV9v5rBWNQVeU5m1ooz1yAZcBxvpump",
+   "symbol": "$AURA",
+   "name": "AURACOIN",
+   "dex": "pump-fun",
+   "ageMin": 4.3,
+   "score": null,
+   "call": null,
+   "reserveUsd": 2276.2818,
+   "fdvUsd": 3412.097446,
+   "volumeH1": 391.7327802547,
+   "uniqueTradersH1": 12,
+   "priceUsd": 0.000001706048723069548,
+   "priceHistory": [
+    {
+     "ts": "2026-12-08T05:22:13.508Z",
+     "priceUsd": 0.000001706048723069548
+    },
+    {
+     "ts": "2026-12-08T05:23:20.109Z",
+     "priceUsd": 0.000001706048723069548
+    }
+   ],
+   "imageUrl": "https://assets.geckoterminal.com/87md04645wn8yaykal9m0xdwbrkx"
+  },
+  {
+   "pool": "8TyM8kTA4n52UevvJ7PPcZ2KVZBAM15iy3m8aSnRB4js",
+   "token": "9JkYjy2nNT1NtPzJZRbq5YSo8pWFAcUjivQ3cP8QnVHE",
+   "symbol": "Levent",
+   "name": "The Quant",
+   "dex": "meteora-damm-v2",
+   "ageMin": 5.1,
+   "score": null,
+   "call": null,
+   "reserveUsd": 0.7178,
+   "fdvUsd": 0.2707742454,
+   "volumeH1": 383.14715564,
+   "uniqueTradersH1": 28,
+   "priceUsd": 3.144545127049196e-10,
+   "priceHistory": [
+    {
+     "ts": "2026-12-08T05:22:13.508Z",
+     "priceUsd": 3.144545127049196e-10
+    }
+   ],
+   "imageUrl": null
+  },
+  {
+   "pool": "5rjFyCb6v97erkfVXWfFLTzZNopp2B7aT5hfU9bNh1GU",
+   "token": "DA2j8WyoNhnvLkHeHrqWsj7LvFat8jbG1aFN7CRApump",
+   "symbol": "$FNAFCHUD",
+   "name": "Five nights at chuddys",
+   "dex": "pump-fun",
+   "ageMin": 9,
+   "score": null,
+   "call": null,
+   "reserveUsd": 309.6783,
+   "fdvUsd": 678.2804796,
+   "volumeH1": 368.0196245073,
+   "uniqueTradersH1": 7,
+   "priceUsd": 3.391402397891719e-7,
+   "priceHistory": [
+    {
+     "ts": "2026-12-08T05:17:46.896Z",
+     "priceUsd": 3.391402397891719e-7
+    }
+   ],
+   "imageUrl": "https://assets.geckoterminal.com/762i58u2dnuhu6yeg69r6au3m02u"
+  },
+  {
+   "pool": "AocZ5BiHYKLwgXuhbp6PDoL5C1B9Rt4j5osUSukn3x6K",
+   "token": "4wAk3Fy4VYjBJFuMKqKVK5u1ucPDzy3gbzx645UcVriX",
+   "symbol": "QC",
+   "name": "Quantum Cracking",
+   "dex": "pumpswap",
+   "ageMin": 2.9,
+   "score": null,
+   "call": null,
+   "reserveUsd": 25630.2461,
+   "fdvUsd": 13165.17294,
+   "volumeH1": 356.3504211403,
+   "uniqueTradersH1": 16,
+   "priceUsd": 0.00001346476714841935,
+   "priceHistory": [
+    {
+     "ts": "2026-12-08T05:24:32.308Z",
+     "priceUsd": 0.00001346476714841935
+    }
+   ],
+   "imageUrl": null
+  },
+  {
+   "pool": "8rmgRVMaGLmVgqFWJrSVzUMNVUUbajxLqmqRMg4bkFdR",
+   "token": "14oisxjFw6KfgvDufF85iAnmYwfbPcHTpMQk513As55J",
+   "symbol": "Blip",
+   "name": "Blip",
+   "dex": "pumpswap",
+   "ageMin": 9.7,
+   "score": null,
+   "call": null,
+   "reserveUsd": 9934.6946,
+   "fdvUsd": 5084.579241,
+   "volumeH1": 355.3511276579,
+   "uniqueTradersH1": 27,
+   "priceUsd": 0.00000500294347795226,
+   "priceHistory": [
+    {
+     "ts": "2026-12-08T05:16:46.894Z",
+     "priceUsd": 0.00000500294347795226
+    }
+   ],
+   "imageUrl": "https://assets.geckoterminal.com/qqbr56nx03bv7a67wry2ldmm3pna"
+  },
+  {
+   "pool": "8ycGRqMcxL1QbVcczBf5sNcYwRt8VYMHkHqZFFa8Zj78",
+   "token": "G8jpwHvkTMhbdCDyvUA2QygWwC6jD9Qw2mYED3Hkpump",
+   "symbol": "NUT",
+   "name": "NuttyCoin",
+   "dex": "pump-fun",
+   "ageMin": 8.9,
+   "score": null,
+   "call": null,
+   "reserveUsd": 989.5435,
+   "fdvUsd": 2469.76472,
+   "volumeH1": 350.2640694584,
+   "uniqueTradersH1": 2,
+   "priceUsd": 0.0000012348823598573647,
+   "priceHistory": [
+    {
+     "ts": "2026-12-08T05:17:46.896Z",
+     "priceUsd": 0.0000012348823598573647
+    }
+   ],
+   "imageUrl": "https://assets.geckoterminal.com/p8tfn739g4z5a67zptj4b8apb202"
+  },
+  {
+   "pool": "DjyGUZwB6YgtUXyR4pjyJMiQCRPmLzvFSFLiV6Zo19oq",
+   "token": "7qYEGX27SCxoC3XSJqbnBKy82TAEoYyAEAdZVyX4pump",
+   "symbol": "WUNKUS",
+   "name": "Wunkuscoin",
+   "dex": "pump-fun",
+   "ageMin": 5.9,
+   "score": null,
+   "call": null,
+   "reserveUsd": 1429.6835,
+   "fdvUsd": 1802.954082,
+   "volumeH1": 344.9192375678,
+   "uniqueTradersH1": 4,
+   "priceUsd": 0.0000018029540821114257,
+   "priceHistory": [
+    {
+     "ts": "2026-12-08T05:20:46.910Z",
+     "priceUsd": 0.0000018029540821114257
+    }
+   ],
+   "imageUrl": "https://assets.geckoterminal.com/elylmwk9lwvikiywtgwv6r2ns76k"
+  },
+  {
+   "pool": "DFHWnRugZ6QpNtbAGm5wb2BkW5DotDiPaG2GKKUj6LuZ",
+   "token": "81HCu3y2n4DKuZnbZesosAvN42h7REPhYCkyPGRuEzze",
+   "symbol": "Solvex",
+   "name": "Solvex",
+   "dex": "meteora-damm-v2",
+   "ageMin": 7.1,
+   "score": null,
+   "call": null,
+   "reserveUsd": 1315.4162,
+   "fdvUsd": 5.532080383,
+   "volumeH1": 339.3295357148,
+   "uniqueTradersH1": 34,
+   "priceUsd": 5.5320803827259016e-9,
+   "priceHistory": [
+    {
+     "ts": "2026-12-08T05:19:46.904Z",
+     "priceUsd": 5.5320803827259016e-9
+    }
+   ],
+   "imageUrl": null
+  },
+  {
+   "pool": "DkzdyQDnSS5vNMxxkMDtctbcGmiAWjQRyL1TVu6N8XDy",
+   "token": "3cLziJDMFVWhSXPG8AZSTjd4x4owhP4DqU7Q71VJpump",
+   "symbol": "Mike",
+   "name": "MikeInu",
+   "dex": "pump-fun",
+   "ageMin": 5.1,
+   "score": null,
+   "call": null,
+   "reserveUsd": 391.3743,
+   "fdvUsd": 1064.9578772,
+   "volumeH1": 311.5261242238,
+   "uniqueTradersH1": 12,
+   "priceUsd": 3.483898894832871e-8,
+   "priceHistory": [
+    {
+     "ts": "2026-12-08T05:22:13.508Z",
+     "priceUsd": 3.483898894832871e-8
+    }
+   ],
+   "imageUrl": "https://assets.geckoterminal.com/w3xmfqpqcv50t7uxpky0apbv9t6d"
+  },
+  {
+   "pool": "GbndTLBwJg5PRgLnobdJdjGuGuFqTvRS5WBqbXn7Gat1",
+   "token": "65FZG98pZ5BWFcoBwXQ2MRT2vqfJAk3SuqAExzQE4kBS",
+   "symbol": "SATINU",
+   "name": "Satoshi Inu",
+   "dex": "pumpswap",
+   "ageMin": 8.5,
+   "score": null,
+   "call": null,
+   "reserveUsd": 9842.0229,
+   "fdvUsd": 5143.410448,
+   "volumeH1": 245.1793401355,
+   "uniqueTradersH1": 31,
+   "priceUsd": 0.000005142787392423837,
+   "priceHistory": [
+    {
+     "ts": "2026-12-08T05:17:46.896Z",
+     "priceUsd": 0.000005142787392423837
+    }
+   ],
+   "imageUrl": "https://assets.geckoterminal.com/2hfem6k1gmwg8sjtll5zjjqjluj7"
+  },
+  {
+   "pool": "9Rsre7d44YfC38B91bsS5qC8JvzjPStRTFy2CZVY5zA",
+   "token": "4g6tgHNu3qQormzTBajhnWB57xg58TaBkMxeYfuJeH3M",
+   "symbol": "Pois",
+   "name": "Pois",
+   "dex": "pumpswap",
+   "ageMin": 8.6,
+   "score": null,
+   "call": null,
+   "reserveUsd": 6827.7011,
+   "fdvUsd": 3783.370202,
+   "volumeH1": 235.8682031298,
+   "uniqueTradersH1": 32,
+   "priceUsd": 0.0000037833702023802434,
+   "priceHistory": [
+    {
+     "ts": "2026-12-08T05:17:46.896Z",
+     "priceUsd": 0.0000037833702023802434
+    }
+   ],
+   "imageUrl": "https://assets.geckoterminal.com/sl651szrst4iwoun76rfwaxf1tda"
+  },
+  {
+   "pool": "FKDg9pv5BLJSMZdtKZHCU6s9mxTJVcTj8SzzxJbkXiWK",
+   "token": "GuSEnbvbMEeApvmfh16pcTMgusKHuk4v5PYJM1JPpump",
+   "symbol": "CALL",
+   "name": "Call House",
+   "dex": "pump-fun",
+   "ageMin": 8.2,
+   "score": null,
+   "call": null,
+   "reserveUsd": 2665.15,
+   "fdvUsd": 3371.058029,
+   "volumeH1": 233.101329204,
+   "uniqueTradersH1": 2,
+   "priceUsd": 0.000003122712474508584,
+   "priceHistory": [
+    {
+     "ts": "2026-12-08T05:18:46.903Z",
+     "priceUsd": 0.000003122712474508584
+    }
+   ],
+   "imageUrl": "https://assets.geckoterminal.com/qfuhkzydihkgn7wr0qzase344543"
+  },
+  {
+   "pool": "AcGYWkSQSSWZW93uSWazN7Us1frn9wB7g6BS7bpUyiy",
+   "token": "3tJvmgtXBCXtj1xUL66RfLNzdvygrAc7YbyZDfTEy2es",
+   "symbol": "CATE",
+   "name": "Catecoin",
+   "dex": "pumpswap",
+   "ageMin": 9.5,
+   "score": null,
+   "call": null,
+   "reserveUsd": 8513.747,
+   "fdvUsd": 4508.250933,
+   "volumeH1": 223.6457683798,
+   "uniqueTradersH1": 19,
+   "priceUsd": 0.000004434867324053806,
+   "priceHistory": [
+    {
+     "ts": "2026-12-08T05:16:46.894Z",
+     "priceUsd": 0.000004434867324053806
+    }
+   ],
+   "imageUrl": "https://assets.geckoterminal.com/72ajk828j2awvv3ecq7vfmuoydy9"
+  },
+  {
+   "pool": "9Rv1WRSv4B1VXoCJyPKD68RtkMj1EUCJnJ4rTu7qciX2",
+   "token": "EumJdkRGNep6XxU2zkBjo8o1M2Fv4ikiaWZw9VSLpump",
+   "symbol": "song",
+   "name": "song coin",
+   "dex": "pump-fun",
+   "ageMin": 9.5,
+   "score": null,
+   "call": null,
+   "reserveUsd": 819.1555,
+   "fdvUsd": 3304.764672,
+   "volumeH1": 195.0087462012,
+   "uniqueTradersH1": 3,
+   "priceUsd": 8.088842750468911e-7,
+   "priceHistory": [
+    {
+     "ts": "2026-12-08T05:16:46.894Z",
+     "priceUsd": 8.088842750468911e-7
+    }
+   ],
+   "imageUrl": "https://assets.geckoterminal.com/50rxybqmpn2hxumon6ptrc44lbuh"
+  },
+  {
+   "pool": "5n1FzDnpnzVqJuac1DtuH3jxtAkSZXjg3FhDw9LYutp1",
+   "token": "4oXRCyJjrxjh65SPtki1gsAfKnHAMdapiagChnuQpump",
+   "symbol": "sol",
+   "name": "goku coin",
+   "dex": "pump-fun",
+   "ageMin": 9.8,
+   "score": null,
+   "call": null,
+   "reserveUsd": 495.8303,
+   "fdvUsd": 1039.9909706,
+   "volumeH1": 193.9406975445,
+   "uniqueTradersH1": 7,
+   "priceUsd": 5.19995485250919e-7,
+   "priceHistory": [
+    {
+     "ts": "2026-12-08T05:16:46.894Z",
+     "priceUsd": 5.19995485250919e-7
+    }
+   ],
+   "imageUrl": "https://assets.geckoterminal.com/3bddrwmdl9am1lpdnmtcqxaf8k93"
+  },
+  {
+   "pool": "bBantqE6WYMPkKHAGFz7ZYPs3Lu6scVbWF9ENfaggse",
+   "token": "Hin9hvCdnPmV1o7GQ62RSnRr16iK4nqEc8U4958brPjD",
+   "symbol": "SANTAHAT",
+   "name": "Santa Hat",
+   "dex": "meteora-damm-v2",
+   "ageMin": 8.1,
+   "score": null,
+   "call": null,
+   "reserveUsd": 2.0166,
+   "fdvUsd": 2.318260874,
+   "volumeH1": 190.4711363467,
+   "uniqueTradersH1": 26,
+   "priceUsd": 2.3182608742359722e-9,
+   "priceHistory": [
+    {
+     "ts": "2026-12-08T05:18:46.903Z",
+     "priceUsd": 2.3182608742359722e-9
+    }
+   ],
+   "imageUrl": null
+  },
+  {
+   "pool": "FmCqUPzt38GzSTaqD29Q49U88hDHoKBQurL5to7HGb9K",
+   "token": "BUPC1Cr4w9UpwGHgycGp6ehHSJKo257CVoGWsad5JWsk",
+   "symbol": "Jesus",
+   "name": "So Did Jesus",
+   "dex": "pumpswap",
+   "ageMin": 8.7,
+   "score": null,
+   "call": null,
+   "reserveUsd": 6844.461,
+   "fdvUsd": 3556.2240955562,
+   "volumeH1": 188.6342756244,
+   "uniqueTradersH1": 20,
+   "priceUsd": 0.00000369090464684683,
+   "priceHistory": [
+    {
+     "ts": "2026-12-08T05:17:46.896Z",
+     "priceUsd": 0.00000369090464684683
+    }
+   ],
+   "imageUrl": "https://assets.geckoterminal.com/iek0dln81ppbk29ugczd6lhbglv4"
+  },
+  {
+   "pool": "BJUrGVhpciUhVjpgverTZiiGPnnazfuyd87zaotkM8g2",
+   "token": "Hci9XKwBivAwyN6Vd2GWye149ktYEZM9cznUqPuNpump",
+   "symbol": "FART",
+   "name": "imsmackingkoonsifilose20",
+   "dex": "pump-fun",
+   "ageMin": 8.7,
+   "score": null,
+   "call": null,
+   "reserveUsd": 42.5645,
+   "fdvUsd": 100.18009188,
+   "volumeH1": 185.8720751769,
+   "uniqueTradersH1": 19,
+   "priceUsd": 7.895157188080417e-8,
+   "priceHistory": [
+    {
+     "ts": "2026-12-08T05:17:46.896Z",
+     "priceUsd": 7.895157188080417e-8
+    }
+   ],
+   "imageUrl": "https://assets.geckoterminal.com/x6dw1536nfy6fy5zav5wewto5bsu"
+  },
+  {
+   "pool": "7pBBGqzDs8Q2q5bDkZ9GMGTncVLeYtiqe1RDzsaKKdFU",
+   "token": "9p5U3dH8EVwgsXnSpBfcWhREBdyhTwywKM88fBmcpump",
+   "symbol": "ALM",
+   "name": "stupidnigrpakistanbiarenotasian",
+   "dex": "pump-fun",
+   "ageMin": 6.8,
+   "score": null,
+   "call": null,
+   "reserveUsd": 1484.6599,
+   "fdvUsd": 1879.082393,
+   "volumeH1": 172.4048049264,
+   "uniqueTradersH1": 7,
+   "priceUsd": 0.000001807173447894979,
+   "priceHistory": [
+    {
+     "ts": "2026-12-08T05:19:46.904Z",
+     "priceUsd": 0.000001807173447894979
+    }
+   ],
+   "imageUrl": "https://assets.geckoterminal.com/7df9kihfbzbavbnqvjxvgr2czme8"
+  },
+  {
+   "pool": "BaHCcoCAYzPDcCUY52wWaUKqKsgKGsDwgqjWQniEy7at",
+   "token": "9ivWH95JH6MHjLVr3zpyG3R22Lsp1o2jrWiwMtRqpump",
+   "symbol": "$",
+   "name": "offical ira",
+   "dex": "pump-fun",
+   "ageMin": 8.6,
+   "score": null,
+   "call": null,
+   "reserveUsd": 355.8442,
+   "fdvUsd": 896.6360192,
+   "volumeH1": 170.5737006941,
+   "uniqueTradersH1": 10,
+   "priceUsd": 4.483180096436805e-7,
+   "priceHistory": [
+    {
+     "ts": "2026-12-08T05:17:46.896Z",
+     "priceUsd": 4.483180096436805e-7
+    }
+   ],
+   "imageUrl": "https://assets.geckoterminal.com/spfppb726shf0gccn9ficfjo0ax9"
+  },
+  {
+   "pool": "GPTr6YG9yzK7gjVR2Q8HqVY8fV8QRzMyiSC5tDUcDFqe",
+   "token": "4R9Fyy2LRNH5HMcRWSjES6avnYddPWExbsqZWvB6pump",
+   "symbol": "Murica",
+   "name": "Patriotic InuRocket",
+   "dex": "pump-fun",
+   "ageMin": 8.8,
+   "score": null,
+   "call": null,
+   "reserveUsd": 1013.0959,
+   "fdvUsd": 2946.649526,
+   "volumeH1": 167.4165578314,
+   "uniqueTradersH1": 3,
+   "priceUsd": 0.0000014733247633715845,
+   "priceHistory": [
+    {
+     "ts": "2026-12-08T05:17:46.896Z",
+     "priceUsd": 0.0000014733247633715845
+    }
+   ],
+   "imageUrl": "https://assets.geckoterminal.com/8t0d5ayb38e9xxqnetry6p1v8pve"
+  },
+  {
+   "pool": "Ho3AZoVe7o84z2q4kPZYk6YU7we8shJix96vv9eZNnq3",
+   "token": "EgAfiyyUhKtqcYzFKR37Pd8qcgyDAttQd8ej9Ni9pump",
+   "symbol": "Tommy",
+   "name": "Justice For Tommy",
+   "dex": "pump-fun",
+   "ageMin": 9.3,
+   "score": null,
+   "call": null,
+   "reserveUsd": 1444.16148472813,
+   "fdvUsd": 1805.789587,
+   "volumeH1": 141.8846480293,
+   "uniqueTradersH1": 1,
+   "priceUsd": 0.0000017380808410480193,
+   "priceHistory": [
+    {
+     "ts": "2026-12-08T05:16:46.894Z",
+     "priceUsd": 0.0000017380808410480193
+    }
+   ],
+   "imageUrl": "https://assets.geckoterminal.com/o7uqxt1j6bnpvjhc70riaz1dfrke"
+  },
+  {
+   "pool": "85jqsQyG47BkGHShm7FCGgjpa4N3zTVZiDppHufMtAEE",
+   "token": "8H7Vt9gThWJ4dBPuS2dChKhdamWFhjyBBif436ebQCH6",
+   "symbol": "ballhog",
+   "name": "BALLHOG",
+   "dex": "meteora-damm-v2",
+   "ageMin": 5.7,
+   "score": null,
+   "call": null,
+   "reserveUsd": 1829.5713,
+   "fdvUsd": 24943.19182,
+   "volumeH1": 141.0030063439,
+   "uniqueTradersH1": 19,
+   "priceUsd": 0.00002413559044517367,
+   "priceHistory": [
+    {
+     "ts": "2026-12-08T05:20:46.910Z",
+     "priceUsd": 0.00002413559044517367
+    }
+   ],
+   "imageUrl": "https://assets.geckoterminal.com/exes11s3w8l44tg6mk44wc6tov8e"
+  },
+  {
+   "pool": "8WKzYUt9Mxo5pMEvGmsPffGAtJUHcd19nniMMHD3638T",
+   "token": "HhGJd974urVyoHoaidyrNrgPtY6bZdws33fDmgVXpump",
+   "symbol": "BBNC",
+   "name": "Bodega Bird NYC",
+   "dex": "pump-fun",
+   "ageMin": 10.2,
+   "score": null,
+   "call": null,
+   "reserveUsd": 2061.1781,
+   "fdvUsd": 5225.741916,
+   "volumeH1": 137.3551412797,
+   "uniqueTradersH1": 12,
+   "priceUsd": 0.0000030508276492809916,
+   "priceHistory": [
+    {
+     "ts": "2026-12-08T05:16:46.894Z",
+     "priceUsd": 0.0000030508276492809916
+    }
+   ],
+   "imageUrl": "https://assets.geckoterminal.com/cmtnm0ycxe08hjx9zow87d48xgkd"
+  },
+  {
+   "pool": "9nxxq5Jw9H4Ae16tj1NY3nUx1D4VfrFNs2wQVqfDRUaG",
+   "token": "AjG9g9FZ3Z4pFrsBzDd1K6Hs9BJs8MvjaBYurVW5pump",
+   "symbol": "GAMBA",
+   "name": "Goomba Gamble",
+   "dex": "pump-fun",
+   "ageMin": 3.6,
+   "score": null,
+   "call": null,
+   "reserveUsd": 2206.1923,
+   "fdvUsd": 5701.645516,
+   "volumeH1": 95.4264906661,
+   "uniqueTradersH1": 3,
+   "priceUsd": 0.000013416934066103593,
+   "priceHistory": [
+    {
+     "ts": "2026-12-08T05:23:20.109Z",
+     "priceUsd": 0.000013416934066103593
+    }
+   ],
+   "imageUrl": "https://assets.geckoterminal.com/fm98odeo7d67l08slbnc503ozzho"
+  },
+  {
+   "pool": "Frazy4krhyx5Fp4jrf4WsVouek5Yxik73hribguf2GXj",
+   "token": "EmPUzxmgkDMd6sNYXBPAxs2m7HuNEAvr1krTyJkvpump",
+   "symbol": "song",
+   "name": "song coin",
+   "dex": "pump-fun",
+   "ageMin": 6.5,
+   "score": null,
+   "call": null,
+   "reserveUsd": 13.0162,
+   "fdvUsd": 31.68959142,
+   "volumeH1": 91.9835384953,
+   "uniqueTradersH1": 12,
+   "priceUsd": 1.5844795706262876e-8,
+   "priceHistory": [
+    {
+     "ts": "2026-12-08T05:19:46.904Z",
+     "priceUsd": 3.1998383716844535e-7
+    },
+    {
+     "ts": "2026-12-08T05:20:46.910Z",
+     "priceUsd": 1.5844795706262876e-8
+    }
+   ],
+   "imageUrl": "https://assets.geckoterminal.com/aai3r9o224x77ib59hrhq0x464yl"
+  },
+  {
+   "pool": "EYGTW2MdLevy2cxH388qCKUk81UiAQ4mLV2Yip2xFCZa",
+   "token": "FS6kyecmj5nsczSPJ1KGSda8SeCZ17RKo44jxoQSuDRf",
+   "symbol": "MEMESTONK",
+   "name": "Memestonk",
+   "dex": "pumpswap",
+   "ageMin": 8.5,
+   "score": null,
+   "call": null,
+   "reserveUsd": 9722.0265,
+   "fdvUsd": 4963.339896,
+   "volumeH1": 91.5094062466,
+   "uniqueTradersH1": 19,
+   "priceUsd": 0.0000049925049720749725,
+   "priceHistory": [
+    {
+     "ts": "2026-12-08T05:17:46.896Z",
+     "priceUsd": 0.0000049925049720749725
+    }
+   ],
+   "imageUrl": "https://assets.geckoterminal.com/4vlygeerft2o7qwt48f3chf4l8e3"
+  },
+  {
+   "pool": "87A6ZWBp3Fv3D7xF5R8BrTdyPs1GTEHXmNHHHe2roMwE",
+   "token": "4pg3EXw4V8p3Xj1QJvKt3dh1Vb9nP1bUV7aK46dmpump",
+   "symbol": "ch",
+   "name": "chair",
+   "dex": "pump-fun",
+   "ageMin": 3.9,
+   "score": null,
+   "call": null,
+   "reserveUsd": 657.3725,
+   "fdvUsd": 1755.8042178,
+   "volumeH1": 89.8691626062,
+   "uniqueTradersH1": 7,
+   "priceUsd": 2.1815376300562355e-7,
+   "priceHistory": [
+    {
+     "ts": "2026-12-08T05:23:20.109Z",
+     "priceUsd": 2.1815376300562355e-7
+    }
+   ],
+   "imageUrl": "https://assets.geckoterminal.com/x2pzgjqnd53ushn2qsizt496urvq"
+  },
+  {
+   "pool": "Dc1hJ3DgLoruNvY1wZDpC6mzgyEBJFABxsuxzaoVmc7z",
+   "token": "7Cs5sucdVX3ybyb9HwAzruCCpmfAP5AWwuFkvPEqpump",
+   "symbol": "TPC",
+   "name": "Tesla Personal Chauffeur",
+   "dex": "pump-fun",
+   "ageMin": 4.1,
+   "score": null,
+   "call": null,
+   "reserveUsd": 2496.1394,
+   "fdvUsd": 3147.863425,
+   "volumeH1": 88.9827287097,
+   "uniqueTradersH1": 1,
+   "priceUsd": 0.0000030981114895923912,
+   "priceHistory": [
+    {
+     "ts": "2026-12-08T05:23:20.109Z",
+     "priceUsd": 0.0000030981114895923912
+    }
+   ],
+   "imageUrl": "https://assets.geckoterminal.com/jw4m0l6jsoh4ta4nqchdc6qqmym4"
+  },
+  {
+   "pool": "7MXHGmTTkpcRnycnK4GqAudhfH1z2JHFBSg2FzHnU6pM",
+   "token": "5FemyxGGnLsSQEVPeBLxFdFSzvmgFQtDG2uA8KYypump",
+   "symbol": "mmrich",
+   "name": "makemerich",
+   "dex": "pump-fun",
+   "ageMin": 8.4,
+   "score": null,
+   "call": null,
+   "reserveUsd": 2954.68,
+   "fdvUsd": 5138.279084,
+   "volumeH1": 82.3405513184,
+   "uniqueTradersH1": 5,
+   "priceUsd": 0.000002569152126412094,
+   "priceHistory": [
+    {
+     "ts": "2026-12-08T05:17:46.896Z",
+     "priceUsd": 0.000002569152126412094
+    }
+   ],
+   "imageUrl": "https://assets.geckoterminal.com/vjrnlusfqv1fvdwc0zwq6wd8b1su"
+  },
+  {
+   "pool": "5mbHrLb278xj6SJjb2bpPfmJiVcYvHMUmrW9DdWkzDbF",
+   "token": "CaHJSgx2DB59zaEykRXqPPa29icn3sK3wBf4sUg9pump",
+   "symbol": "DERP",
+   "name": "DERPCAT",
+   "dex": "pump-fun",
+   "ageMin": 5.1,
+   "score": null,
+   "call": null,
+   "reserveUsd": 1684.9217,
+   "fdvUsd": 4280.667294,
+   "volumeH1": 78.1835317496,
+   "uniqueTradersH1": 5,
+   "priceUsd": 0.0000021403336473020924,
+   "priceHistory": [
+    {
+     "ts": "2026-12-08T05:22:13.508Z",
+     "priceUsd": 0.0000021403336473020924
+    }
+   ],
+   "imageUrl": "https://assets.geckoterminal.com/z3o0s1o4wt42vtyftle4fmyfp0gu"
+  },
+  {
+   "pool": "Du5HUpF9TaeF5nbvXxb9KFCQjzzLSMTuVkYeq1GVTf9B",
+   "token": "B8fCvc8vEte1i1u1AXaMohy7tC2MZT5y7fxmyUskpump",
+   "symbol": "$VLAD",
+   "name": "Vlad",
+   "dex": "pump-fun",
+   "ageMin": 6.6,
+   "score": null,
+   "call": null,
+   "reserveUsd": 364.721,
+   "fdvUsd": 619.7419348,
+   "volumeH1": 76.4304942506,
+   "uniqueTradersH1": 4,
+   "priceUsd": 3.09870967418144e-7,
+   "priceHistory": [
+    {
+     "ts": "2026-12-08T05:19:46.904Z",
+     "priceUsd": 3.09870967418144e-7
+    }
+   ],
+   "imageUrl": "https://assets.geckoterminal.com/u4gaewctx8ywmjl4d8lussckysoj"
+  },
+  {
+   "pool": "HezTbQrny3Q6dvDPn4uqvqvZYCwzTAzb4TBaCGQtieBT",
+   "token": "8caKE1RLtL7viAm46M3wmKc2fPC578ZwXeyCyNXapump",
+   "symbol": "CHAROC",
+   "name": "Chaotic Rocket",
+   "dex": "pump-fun",
+   "ageMin": 10,
+   "score": null,
+   "call": null,
+   "reserveUsd": 521.1176,
+   "fdvUsd": 1312.1064588,
+   "volumeH1": 74.3339642959,
+   "uniqueTradersH1": 5,
+   "priceUsd": 2.813695903944453e-7,
+   "priceHistory": [
+    {
+     "ts": "2026-12-08T05:16:46.894Z",
+     "priceUsd": 2.813695903944453e-7
+    }
+   ],
+   "imageUrl": "https://assets.geckoterminal.com/f77piogmuj9e49xg5qkphqpz7a89"
+  },
+  {
+   "pool": "23TucmU9hAmBSq5SV6zi5uhqp3xLM6fQLH6JGcn5PYia",
+   "token": "5LtXvMqqCLaHWqN13trpEBGPEC1g8YimsdtXQQ6Vpump",
+   "symbol": "SWEEN",
+   "name": "Sydney Sweeny",
+   "dex": "pump-fun",
+   "ageMin": 7.3,
+   "score": null,
+   "call": null,
+   "reserveUsd": 1539.2836,
+   "fdvUsd": 4349.218594,
+   "volumeH1": 68.3430503232,
+   "uniqueTradersH1": 4,
+   "priceUsd": 0.000002020281020877544,
+   "priceHistory": [
+    {
+     "ts": "2026-12-08T05:18:46.903Z",
+     "priceUsd": 0.000002020281020877544
+    }
+   ],
+   "imageUrl": null
+  },
+  {
+   "pool": "2fNu7oz6ns8Rpe1ozYJf6rYnjD1Wu4nV1Yr9xXtJi7FG",
+   "token": "Bajb1853kbSzy7JHtrY4Fy9jHNoD4dDNXJVHmMZmpump",
+   "symbol": "RUG",
+   "name": "Really Tied the Room Together",
+   "dex": "pump-fun",
+   "ageMin": 6.1,
+   "score": null,
+   "call": null,
+   "reserveUsd": 2517.2916,
+   "fdvUsd": 3188.949035,
+   "volumeH1": 63.0918805544,
+   "uniqueTradersH1": 2,
+   "priceUsd": 0.000003188949035123366,
+   "priceHistory": [
+    {
+     "ts": "2026-12-08T05:20:46.910Z",
+     "priceUsd": 0.000003188949035123366
+    }
+   ],
+   "imageUrl": "https://assets.geckoterminal.com/njomtcnhnqd36tlkjt2gldp0rhl4"
+  },
+  {
+   "pool": "89yk7yBwq3oULnvWtqmJxvQqEEmPjjJ2FpiBWt4omxLw",
+   "token": "6VbGaxhSb3yVWDRLPxu2MJC8TFfitU6y17bQS4pdpump",
+   "symbol": "BARTJO",
+   "name": "JOE",
+   "dex": "pump-fun",
+   "ageMin": 6.6,
+   "score": null,
+   "call": null,
+   "reserveUsd": 3254.8042,
+   "fdvUsd": 5790.022058,
+   "volumeH1": 62.606479843,
+   "uniqueTradersH1": 7,
+   "priceUsd": 0.0000028950110288706355,
+   "priceHistory": [
+    {
+     "ts": "2026-12-08T05:19:46.904Z",
+     "priceUsd": 0.0000028950110288706355
+    }
+   ],
+   "imageUrl": "https://assets.geckoterminal.com/1x4cjngm85tqivid3gf4m77z7k95"
+  },
+  {
+   "pool": "8gq8V6NQNAjTm9wLdHAh1UbUUKepKro8wvanGdwEZT65",
+   "token": "43YfKymSmEbXBCEsJ97ssTce1Qxt78MUsS6mNsHApump",
+   "symbol": "BBNC",
+   "name": "Bodega Bird NYC",
+   "dex": "pump-fun",
+   "ageMin": 5.7,
+   "score": null,
+   "call": null,
+   "reserveUsd": 294.2991,
+   "fdvUsd": 636.0380904,
+   "volumeH1": 61.8870690687,
+   "uniqueTradersH1": 6,
+   "priceUsd": 3.180190452441104e-7,
+   "priceHistory": [
+    {
+     "ts": "2026-12-08T05:20:46.910Z",
+     "priceUsd": 3.180190452441104e-7
+    }
+   ],
+   "imageUrl": "https://assets.geckoterminal.com/kjstznseqrl4a627wdj3k5nvv4c8"
+  },
+  {
+   "pool": "CjqWMKqcf1s4jzimbmp2RTKV4VSUebBUYJxcBYg3iCT2",
+   "token": "2bzEuHuBSRUzELqezDtbaBABvGeX5M4JPbj9h8QYpump",
+   "symbol": "beer",
+   "name": "beer",
+   "dex": "pump-fun",
+   "ageMin": 2.7,
+   "score": null,
+   "call": null,
+   "reserveUsd": 168.9162,
+   "fdvUsd": 425.6027802,
+   "volumeH1": 61.3084714625,
+   "uniqueTradersH1": 4,
+   "priceUsd": 2.1280139006740843e-7,
+   "priceHistory": [
+    {
+     "ts": "2026-12-08T05:24:32.308Z",
+     "priceUsd": 2.1280139006740843e-7
+    }
+   ],
+   "imageUrl": "https://assets.geckoterminal.com/duq78tn9ki6a0b0h5ibik0nvb28i"
+  },
+  {
+   "pool": "CogjGttvL6pyXndLDbp7GXVCkrTQQXDwLiJWV8k7Lc6H",
+   "token": "9S4jYn6N5bHZU2gWrEY8nKFPcT9B34UCgrxLdmPnpump",
+   "symbol": "GTA$$$$AA",
+   "name": "GTA6666666666666666",
+   "dex": "pump-fun",
+   "ageMin": 8.9,
+   "score": null,
+   "call": null,
+   "reserveUsd": 570.7395,
+   "fdvUsd": 1851.1844308,
+   "volumeH1": 60.778258564,
+   "uniqueTradersH1": 4,
+   "priceUsd": 0.0000014821434064571349,
+   "priceHistory": [
+    {
+     "ts": "2026-12-08T05:17:46.896Z",
+     "priceUsd": 0.0000014821434064571349
+    }
+   ],
+   "imageUrl": "https://assets.geckoterminal.com/owql2i6euxyikat7e4xtd9qt31y5"
+  },
+  {
+   "pool": "3MVaEWzFHA6sCsdgqzBTKkeDRpNaxv6wGNejnxYWeN9W",
+   "token": "7S1SbB1MqaYcHFGZY9m1RKmGLepWH5Ne4h5avdLopump",
+   "symbol": "DGNX",
+   "name": "DOGEONIX",
+   "dex": "pump-fun",
+   "ageMin": 9.3,
+   "score": null,
+   "call": null,
+   "reserveUsd": 1379.65717641259,
+   "fdvUsd": 1739.844657,
+   "volumeH1": 59.1184003765,
+   "uniqueTradersH1": 1,
+   "priceUsd": 0.0000017398446572403413,
+   "priceHistory": [
+    {
+     "ts": "2026-12-08T05:16:46.894Z",
+     "priceUsd": 0.0000017398446572403413
+    }
+   ],
+   "imageUrl": "https://assets.geckoterminal.com/9a9nek5gvuu6zwdjenwam9dibi5x"
+  },
+  {
+   "pool": "CDN9rZxfbET27kajMbE5vapPhHPe6JLThU4Kxf5z1hVc",
+   "token": "7mWzMW9kQnPRbjXMx3gRZDwXm9AGK54YQLW2115jpump",
+   "symbol": "angryGon",
+   "name": "angryGon",
+   "dex": "pump-fun",
+   "ageMin": 9.7,
+   "score": null,
+   "call": null,
+   "reserveUsd": 1500.7106,
+   "fdvUsd": 4383.543026,
+   "volumeH1": 56.2284477841,
+   "uniqueTradersH1": 6,
+   "priceUsd": 0.000002190505832057051,
+   "priceHistory": [
+    {
+     "ts": "2026-12-08T05:16:46.894Z",
+     "priceUsd": 0.000002190505832057051
+    }
+   ],
+   "imageUrl": "https://assets.geckoterminal.com/dewkq12k989xirzbppsp1rid1akb"
+  },
+  {
+   "pool": "DG9moHYvVEfijcpgBDoV9uQQLtAMYTqz6T1H7ZYKxPcn",
+   "token": "48GSex8CT8emNbomposffxzNEcyDpxWUhkyoLYrzpump",
+   "symbol": "Christ",
+   "name": "Christmas Twerky",
+   "dex": "pump-fun",
+   "ageMin": 2.7,
+   "score": null,
+   "call": null,
+   "reserveUsd": 1113.4926,
+   "fdvUsd": 5664.53204,
+   "volumeH1": 50.1968344179,
+   "uniqueTradersH1": 3,
+   "priceUsd": 0.0000023196434951550817,
+   "priceHistory": [
+    {
+     "ts": "2026-12-08T05:24:32.308Z",
+     "priceUsd": 0.0000023196434951550817
+    }
+   ],
+   "imageUrl": "https://assets.geckoterminal.com/9o7s1hs5qe2lddtv6fl7u7f2rc8f"
+  },
+  {
+   "pool": "CkgXNFkAAtmHpZPegk9hB4W4Ge7u7arEU93EKV1XXdFs",
+   "token": "8yRtmftdhN7sew2GMWitRzbyz8mAkQGKcU3RUKDopump",
+   "symbol": "100",
+   "name": "100k",
+   "dex": "pump-fun",
+   "ageMin": 7.1,
+   "score": null,
+   "call": null,
+   "reserveUsd": 911.3354,
+   "fdvUsd": 2297.585002,
+   "volumeH1": 43.5595152746,
+   "uniqueTradersH1": 6,
+   "priceUsd": 0.0000011487925012970692,
+   "priceHistory": [
+    {
+     "ts": "2026-12-08T05:19:46.904Z",
+     "priceUsd": 0.0000011487925012970692
+    }
+   ],
+   "imageUrl": "https://assets.geckoterminal.com/5iwdvwabne44qjd1dzc24gx7hzeo"
+  },
+  {
+   "pool": "69VCiRfkNyDnKrfCiHwnx8WGMJZHnLNrbPrYh8da53Eh",
+   "token": "H9W5JCeuiaJD6tE9QfmHANnbd16ir5E5jpNTY1Zapump",
+   "symbol": "BBNC",
+   "name": "Bodega Bird NYC",
+   "dex": "pump-fun",
+   "ageMin": 9.6,
+   "score": null,
+   "call": null,
+   "reserveUsd": 849.5333,
+   "fdvUsd": 928.3325336,
+   "volumeH1": 40.3582564911,
+   "uniqueTradersH1": 4,
+   "priceUsd": 2.0802196894055422e-7,
+   "priceHistory": [
+    {
+     "ts": "2026-12-08T05:16:46.894Z",
+     "priceUsd": 2.0802196894055422e-7
+    }
+   ],
+   "imageUrl": "https://assets.geckoterminal.com/0wqng8lps8rfxmwqem98eu344ke1"
+  },
+  {
+   "pool": "3BFtnRQk87JQS8kuHQUwffbybbhmc4s4xGD9dE7p6CPA",
+   "token": "Gf4iyWQR2dP8UJ9eNnAbANGuGVxaQ2kytDm3yHj1pump",
+   "symbol": "MGOAT",
+   "name": "MoonGoat",
+   "dex": "pump-fun",
+   "ageMin": 5.8,
+   "score": null,
+   "call": null,
+   "reserveUsd": 415.847,
+   "fdvUsd": 1058.629511,
+   "volumeH1": 37.0554521368,
+   "uniqueTradersH1": 4,
+   "priceUsd": 5.29314755483584e-7,
+   "priceHistory": [
+    {
+     "ts": "2026-12-08T05:20:46.910Z",
+     "priceUsd": 5.29314755483584e-7
+    }
+   ],
+   "imageUrl": "https://assets.geckoterminal.com/raf3xr53denxnwpt4s4iceqdetp5"
+  },
+  {
+   "pool": "BgSv25MZfoEZDJ4JDM4wGf9P1ryDft5GHsJ3cxmJ3TF1",
+   "token": "AmPeUNSZBPFPXaEoN3oGiPkwawwE1Jp7anoj4vYLpump",
+   "symbol": "X143",
+   "name": "CRUSH",
+   "dex": "pump-fun",
+   "ageMin": 10.2,
+   "score": null,
+   "call": null,
+   "reserveUsd": 1376.0019,
+   "fdvUsd": 1738.355742,
+   "volumeH1": 34.8850562925,
+   "uniqueTradersH1": 4,
+   "priceUsd": 0.0000017395250491251086,
+   "priceHistory": [
+    {
+     "ts": "2026-12-08T05:16:46.894Z",
+     "priceUsd": 0.0000017395250491251086
+    }
+   ],
+   "imageUrl": "https://assets.geckoterminal.com/oikg1hbau3gz3iyakvyndzkh0n4u"
+  },
+  {
+   "pool": "HZfLW7u3Qzb4RCpGWJVagNy5wXaMwH5qekRLekoPEtsP",
+   "token": "6hncmCi8krKUtb9C5hSf1PrDW2PVwMWi3C5BDK29pump",
+   "symbol": "trench",
+   "name": "trench life",
+   "dex": "pump-fun",
+   "ageMin": 4.8,
+   "score": null,
+   "call": null,
+   "reserveUsd": 530.8381,
+   "fdvUsd": 1986.6837288,
+   "volumeH1": 33.7819898757,
+   "uniqueTradersH1": 3,
+   "priceUsd": 9.933418643781146e-7,
+   "priceHistory": [
+    {
+     "ts": "2026-12-08T05:22:13.508Z",
+     "priceUsd": 9.933418643781146e-7
+    }
+   ],
+   "imageUrl": "https://assets.geckoterminal.com/tk6v7x3mz8fjrw47pugyvyz8il7r"
+  },
+  {
+   "pool": "3x3nCygxuSe9QJtr9gsPXnhEA8H1B2uh6bPk79yXrBEb",
+   "token": "HrQn9HkDdn9J7B5vpoqe687FejaAKShSLQVp5Tdtpump",
+   "symbol": "Murica",
+   "name": "Patriotic InuRocket",
+   "dex": "pump-fun",
+   "ageMin": 6.5,
+   "score": null,
+   "call": null,
+   "reserveUsd": 297.6503,
+   "fdvUsd": 923.2135148,
+   "volumeH1": 33.2356691935,
+   "uniqueTradersH1": 2,
+   "priceUsd": 1.0526053630063993e-7,
+   "priceHistory": [
+    {
+     "ts": "2026-12-08T05:19:46.904Z",
+     "priceUsd": 1.0526053630063993e-7
+    }
+   ],
+   "imageUrl": "https://assets.geckoterminal.com/f27hgdzjus0ub4dvdp0wgdcm8uq1"
+  },
+  {
+   "pool": "Anou5bKLXRz9iFUSy5krWq8uSzv9yxnp6j73vzHJnZcN",
+   "token": "BKqUi2fDtLE5jfeZKBLuLHZnyGbXVhF4CnXfuqWypump",
+   "symbol": "DOOYET",
+   "name": "Doomed Yeti",
+   "dex": "pump-fun",
+   "ageMin": 6.5,
+   "score": null,
+   "call": null,
+   "reserveUsd": 1496.9578,
+   "fdvUsd": 3778.11194,
+   "volumeH1": 31.7256470383,
+   "uniqueTradersH1": 4,
+   "priceUsd": 0.000001889055969641267,
+   "priceHistory": [
+    {
+     "ts": "2026-12-08T05:19:46.904Z",
+     "priceUsd": 0.0000020089623135573305
+    },
+    {
+     "ts": "2026-12-08T05:20:46.910Z",
+     "priceUsd": 0.000001889055969641267
+    }
+   ],
+   "imageUrl": "https://assets.geckoterminal.com/4bsenqncvn6jkyvsmsxkgvrswoen"
+  },
+  {
+   "pool": "Gb8XpLGPi1FPSMT9ZTJacCAR85uvtKqtP12Wb8tR591P",
+   "token": "CALGgkBJPG7nDGNo69YAbEkH4J5qRKC9R8ZUi4kQpump",
+   "symbol": "SQ",
+   "name": "SQ",
+   "dex": "pump-fun",
+   "ageMin": 6.9,
+   "score": null,
+   "call": null,
+   "reserveUsd": 1354.5782,
+   "fdvUsd": 1709.134887,
+   "volumeH1": 31.3667143575,
+   "uniqueTradersH1": 1,
+   "priceUsd": 0.0000017091348866159359,
+   "priceHistory": [
+    {
+     "ts": "2026-12-08T05:19:46.904Z",
+     "priceUsd": 0.0000017091348866159359
+    }
+   ],
+   "imageUrl": "https://assets.geckoterminal.com/k00e8ik1djyjd59omgqtc59nl8dz"
+  },
+  {
+   "pool": "38AWCw6zLRgUXiuctsj36nx6ua7vw7mQ4A3vM4xjLBtQ",
+   "token": "ECgSnmcbHPz8pk5n9DFaVwn9Xd3KEB3NSV2AFUr8pump",
+   "symbol": "GTA$$$$AA",
+   "name": "GTA6666666666666666",
+   "dex": "pump-fun",
+   "ageMin": 8.3,
+   "score": null,
+   "call": null,
+   "reserveUsd": 1354.49342752243,
+   "fdvUsd": 3416.13245,
+   "volumeH1": 24.0615721166,
+   "uniqueTradersH1": 2,
+   "priceUsd": 0.000001708066224859566,
+   "priceHistory": [
+    {
+     "ts": "2026-12-08T05:17:46.896Z",
+     "priceUsd": 0.000001708066224859566
+    }
+   ],
+   "imageUrl": "https://assets.geckoterminal.com/a97mrs8ub06vo0kc92ijcp267vru"
+  },
+  {
+   "pool": "F6FaXKN8GvkWxJ9NuUHibLMLNeMmcMGTKw2KhLQKFJzm",
+   "token": "8v2s4eMUABee3XTSeJaCR7qwMb5a8gkHLkYEYHTvpump",
+   "symbol": "CURYET",
+   "name": "Cursed Yeti",
+   "dex": "pump-fun",
+   "ageMin": 2.6,
+   "score": null,
+   "call": null,
+   "reserveUsd": 840.1493,
+   "fdvUsd": 1860.9731504,
+   "volumeH1": 22.1417061153,
+   "uniqueTradersH1": 4,
+   "priceUsd": 9.304865752404961e-7,
+   "priceHistory": [
+    {
+     "ts": "2026-12-08T05:24:32.308Z",
+     "priceUsd": 9.304865752404961e-7
+    }
+   ],
+   "imageUrl": "https://assets.geckoterminal.com/wj2zf64g0vjofv4hrbazppvhowt6"
+  },
+  {
+   "pool": "7aCHLxgmrM8TU7GcN2Rmp1DoVFpfWzdMDAxC1qpwA8u4",
+   "token": "FT6AypgzyeLuyTcYRLkfQXuG7RDq5KgviKSoUGQzpump",
+   "symbol": "Abdulah",
+   "name": "Abdulah",
+   "dex": "pump-fun",
+   "ageMin": 2.5,
+   "score": null,
+   "call": null,
+   "reserveUsd": 1790.951,
+   "fdvUsd": 2396.056478,
+   "volumeH1": 18.8957383814,
+   "uniqueTradersH1": 3,
+   "priceUsd": 6.450963351988768e-7,
+   "priceHistory": [
+    {
+     "ts": "2026-12-08T05:24:32.308Z",
+     "priceUsd": 6.450963351988768e-7
+    }
+   ],
+   "imageUrl": "https://assets.geckoterminal.com/woekbtgmsaaj3xz46fcrkhcvx0qp"
+  },
+  {
+   "pool": "EmC4Dr2CYCTMQ75YZKbbNsW3eBZMbbmQU5T9xQjymN39",
+   "token": "8hY1iPzeRDZsY5gX7qg7f2C753mtPTNEwZ4LVL7vpump",
+   "symbol": "wind",
+   "name": "wind",
+   "dex": "pump-fun",
+   "ageMin": 3.7,
+   "score": null,
+   "call": null,
+   "reserveUsd": 1345.1798,
+   "fdvUsd": 3401.047776,
+   "volumeH1": 17.5659327712,
+   "uniqueTradersH1": 3,
+   "priceUsd": 0.0000022120080246157303,
+   "priceHistory": [
+    {
+     "ts": "2026-12-08T05:23:20.109Z",
+     "priceUsd": 0.0000022120080246157303
+    }
+   ],
+   "imageUrl": "https://assets.geckoterminal.com/a14l22ieds8ykzezeuqewrwxmjnl"
+  },
+  {
+   "pool": "8hAvYYw7K58NyFa85N5EXUaDd3u3BX1aicFRdqWaLTLf",
+   "token": "7z5R1d1eTibpGYtSupVnNvkGhZwmyTzh41oYdeUXpump",
+   "symbol": "cUpSeEeeY",
+   "name": "Cupsey def look like this 🤣",
+   "dex": "pump-fun",
+   "ageMin": 2.6,
+   "score": null,
+   "call": null,
+   "reserveUsd": 1012.9385,
+   "fdvUsd": 2552.721422,
+   "volumeH1": 15.4291701266,
+   "uniqueTradersH1": 4,
+   "priceUsd": 0.000001276360711011165,
+   "priceHistory": [
+    {
+     "ts": "2026-12-08T05:24:32.308Z",
+     "priceUsd": 0.000001276360711011165
+    }
+   ],
+   "imageUrl": "https://assets.geckoterminal.com/2106o5us95p8330q9igeul4qzd62"
   }
  ],
  "grading": {
   "watch": {
-   "calls": 1,
+   "calls": 0,
    "graded24h": 0,
    "alive24hPct": null,
-   "medianChange1hPct": 21.4,
+   "medianChange1hPct": null,
    "medianChange6hPct": null,
    "medianChange24hPct": null,
    "deadOrDown50Pct": null,
@@ -442,27 +3986,27 @@
    "calls": 1,
    "graded24h": 0,
    "alive24hPct": null,
-   "medianChange1hPct": -72.7,
+   "medianChange1hPct": null,
    "medianChange6hPct": null,
    "medianChange24hPct": null,
    "deadOrDown50Pct": null,
    "moonedPct": null
   },
   "investigate": {
-   "calls": 1,
-   "graded24h": 1,
-   "alive24hPct": 0,
-   "medianChange1hPct": 22.2,
+   "calls": 10,
+   "graded24h": 0,
+   "alive24hPct": null,
+   "medianChange1hPct": null,
    "medianChange6hPct": null,
-   "medianChange24hPct": -77.8,
-   "deadOrDown50Pct": 100,
-   "moonedPct": 0
+   "medianChange24hPct": null,
+   "deadOrDown50Pct": null,
+   "moonedPct": null
   }
  },
  "agent": {
-  "startedAt": "2026-12-07T03:09:17.222Z",
-  "polls": 1560,
-  "lastPollAt": "2026-12-08T05:09:17.222Z",
+  "startedAt": "2026-12-08T05:16:46.892Z",
+  "polls": 8,
+  "lastPollAt": "2026-12-08T05:24:32.308Z",
   "version": "0.1.0"
  }
 }
