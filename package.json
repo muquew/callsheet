@@ -1,0 +1,19 @@
+{
+  "name": "callsheet",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Solana long-tail launch agent that makes timestamped calls and grades itself in public. Powered by CoinGecko API.",
+  "scripts": {
+    "start": "tsx src/agent/main.ts",
+    "serve": "tsx src/agent/serve.ts",
+    "mock": "tsx src/agent/mock-snapshot.ts",
+    "verify-log": "tsx src/agent/verify-log.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "tsx": "^4.0.0",
+    "typescript": "^5.0.0"
+  }
+}

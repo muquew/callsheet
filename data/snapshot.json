@@ -1,0 +1,468 @@
+{
+ "generatedAt": "2026-12-08T05:09:17.222Z",
+ "mock": true,
+ "dataSource": "geckoterminal-keyless",
+ "funnel": {
+  "seen": 12480,
+  "tracked": 86,
+  "called": 3,
+  "gatedOut": {
+   "survival": 9102,
+   "quote": 210,
+   "liquidity": 2640,
+   "breadth": 388,
+   "activity": 54
+  }
+ },
+ "calls": [
+  {
+   "seq": 3,
+   "ts": "2026-12-08T03:34:17.222Z",
+   "pool": "MOCKPOOL3",
+   "token": "MOCKTOKEN3",
+   "symbol": "MOCK-WATCH",
+   "name": "MOCK-WATCH (mock)",
+   "dex": "pump-fun",
+   "call": "WATCH",
+   "score": 72,
+   "terms": [
+    {
+     "key": "liquidity",
+     "label": "Liquidity depth",
+     "weight": 20,
+     "value": 0.7,
+     "points": 14,
+     "input": "reserve $42,000",
+     "formula": "log scale $5k→0, $250k→1"
+    },
+    {
+     "key": "authority",
+     "label": "Authority safety",
+     "weight": 20,
+     "value": 1,
+     "points": 20,
+     "input": "mint authority revoked; freeze authority revoked",
+     "formula": "mint revoked = half, freeze revoked = half"
+    },
+    {
+     "key": "holders",
+     "label": "Holder concentration",
+     "weight": 15,
+     "value": 0.6,
+     "points": 9,
+     "input": "top-10 hold 36.0% of supply",
+     "formula": "≤20%→1, ≥60%→0, linear"
+    },
+    {
+     "key": "breadth",
+     "label": "Trader breadth",
+     "weight": 15,
+     "value": 0.55,
+     "points": 8.3,
+     "input": "120 unique traders (1h), 80 buyers / 55 sellers",
+     "formula": "log scale 25→0, 500→1, scaled by balance"
+    },
+    {
+     "key": "volume",
+     "label": "Volume quality",
+     "weight": 10,
+     "value": 0.9,
+     "points": 9,
+     "input": "1h volume $18,000, turnover 0.43× reserve",
+     "formula": "turnover 0.05–1.5× healthy"
+    },
+    {
+     "key": "gt",
+     "label": "GeckoTerminal trust",
+     "weight": 10,
+     "value": 0.5,
+     "points": 5,
+     "input": "gt_score unavailable (needs Analyst key token-info)",
+     "formula": "neutral 0.5 when unknown"
+    },
+    {
+     "key": "survival",
+     "label": "Survival & momentum",
+     "weight": 10,
+     "value": 0.65,
+     "points": 6.5,
+     "input": "age 24 min; price +18% vs first seen",
+     "formula": "half age, half price vs first seen"
+    }
+   ],
+   "inputs": {
+    "priceUsd": 0.00042,
+    "reserveUsd": 42000,
+    "fdvUsd": 168000,
+    "volumeH1": 18000,
+    "uniqueTradersH1": 120,
+    "poolAgeMin": 24,
+    "enrichment": {
+     "mintAuthorityRevoked": true,
+     "freezeAuthorityRevoked": true,
+     "top10SharePct": 36,
+     "holderCount": null,
+     "gtScore": null,
+     "isHoneypot": null,
+     "notes": [
+      "top-10 includes pool/bonding-curve vaults (upper bound)"
+     ]
+    }
+   },
+   "reasons": [
+    "mock reason — dev preview only"
+   ],
+   "overrides": [],
+   "prevHash": "3333333333333333333333333333333333333333333333333333333333333333",
+   "hash": "4444444444444444444444444444444444444444444444444444444444444444",
+   "rechecks": [
+    {
+     "seq": 3,
+     "ts": "2026-12-08T04:34:17.222Z",
+     "horizonH": 1,
+     "priceUsd": 0.00051,
+     "reserveUsd": 48000,
+     "alive": true,
+     "priceChangePctFromCall": 21.4
+    }
+   ]
+  },
+  {
+   "seq": 2,
+   "ts": "2026-12-08T00:09:17.222Z",
+   "pool": "MOCKPOOL2",
+   "token": "MOCKTOKEN2",
+   "symbol": "MOCK-AVOID",
+   "name": "MOCK-AVOID (mock)",
+   "dex": "pump-fun",
+   "call": "AVOID",
+   "score": 28,
+   "terms": [
+    {
+     "key": "liquidity",
+     "label": "Liquidity depth",
+     "weight": 20,
+     "value": 0.7,
+     "points": 14,
+     "input": "reserve $6,200",
+     "formula": "log scale $5k→0, $250k→1"
+    },
+    {
+     "key": "authority",
+     "label": "Authority safety",
+     "weight": 20,
+     "value": 1,
+     "points": 20,
+     "input": "mint authority revoked; freeze authority revoked",
+     "formula": "mint revoked = half, freeze revoked = half"
+    },
+    {
+     "key": "holders",
+     "label": "Holder concentration",
+     "weight": 15,
+     "value": 0.6,
+     "points": 9,
+     "input": "top-10 hold 36.0% of supply",
+     "formula": "≤20%→1, ≥60%→0, linear"
+    },
+    {
+     "key": "breadth",
+     "label": "Trader breadth",
+     "weight": 15,
+     "value": 0.55,
+     "points": 8.3,
+     "input": "120 unique traders (1h), 80 buyers / 55 sellers",
+     "formula": "log scale 25→0, 500→1, scaled by balance"
+    },
+    {
+     "key": "volume",
+     "label": "Volume quality",
+     "weight": 10,
+     "value": 0.9,
+     "points": 9,
+     "input": "1h volume $18,000, turnover 0.43× reserve",
+     "formula": "turnover 0.05–1.5× healthy"
+    },
+    {
+     "key": "gt",
+     "label": "GeckoTerminal trust",
+     "weight": 10,
+     "value": 0.5,
+     "points": 5,
+     "input": "gt_score unavailable (needs Analyst key token-info)",
+     "formula": "neutral 0.5 when unknown"
+    },
+    {
+     "key": "survival",
+     "label": "Survival & momentum",
+     "weight": 10,
+     "value": 0.65,
+     "points": 6.5,
+     "input": "age 24 min; price +18% vs first seen",
+     "formula": "half age, half price vs first seen"
+    }
+   ],
+   "inputs": {
+    "priceUsd": 0.00011,
+    "reserveUsd": 6200,
+    "fdvUsd": 24800,
+    "volumeH1": 18000,
+    "uniqueTradersH1": 120,
+    "poolAgeMin": 24,
+    "enrichment": {
+     "mintAuthorityRevoked": true,
+     "freezeAuthorityRevoked": true,
+     "top10SharePct": 36,
+     "holderCount": null,
+     "gtScore": null,
+     "isHoneypot": null,
+     "notes": [
+      "top-10 includes pool/bonding-curve vaults (upper bound)"
+     ]
+    }
+   },
+   "reasons": [
+    "mock reason — dev preview only"
+   ],
+   "overrides": [],
+   "prevHash": "2222222222222222222222222222222222222222222222222222222222222222",
+   "hash": "3333333333333333333333333333333333333333333333333333333333333333",
+   "rechecks": [
+    {
+     "seq": 2,
+     "ts": "2026-12-08T01:09:17.222Z",
+     "horizonH": 1,
+     "priceUsd": 0.00003,
+     "reserveUsd": 900,
+     "alive": true,
+     "priceChangePctFromCall": -72.7
+    }
+   ]
+  },
+  {
+   "seq": 1,
+   "ts": "2026-12-07T04:09:17.222Z",
+   "pool": "MOCKPOOL1",
+   "token": "MOCKTOKEN1",
+   "symbol": "MOCK-INVESTIGATE",
+   "name": "MOCK-INVESTIGATE (mock)",
+   "dex": "pump-fun",
+   "call": "INVESTIGATE",
+   "score": 54,
+   "terms": [
+    {
+     "key": "liquidity",
+     "label": "Liquidity depth",
+     "weight": 20,
+     "value": 0.7,
+     "points": 14,
+     "input": "reserve $21,000",
+     "formula": "log scale $5k→0, $250k→1"
+    },
+    {
+     "key": "authority",
+     "label": "Authority safety",
+     "weight": 20,
+     "value": 1,
+     "points": 20,
+     "input": "mint authority revoked; freeze authority revoked",
+     "formula": "mint revoked = half, freeze revoked = half"
+    },
+    {
+     "key": "holders",
+     "label": "Holder concentration",
+     "weight": 15,
+     "value": 0.6,
+     "points": 9,
+     "input": "top-10 hold 36.0% of supply",
+     "formula": "≤20%→1, ≥60%→0, linear"
+    },
+    {
+     "key": "breadth",
+     "label": "Trader breadth",
+     "weight": 15,
+     "value": 0.55,
+     "points": 8.3,
+     "input": "120 unique traders (1h), 80 buyers / 55 sellers",
+     "formula": "log scale 25→0, 500→1, scaled by balance"
+    },
+    {
+     "key": "volume",
+     "label": "Volume quality",
+     "weight": 10,
+     "value": 0.9,
+     "points": 9,
+     "input": "1h volume $18,000, turnover 0.43× reserve",
+     "formula": "turnover 0.05–1.5× healthy"
+    },
+    {
+     "key": "gt",
+     "label": "GeckoTerminal trust",
+     "weight": 10,
+     "value": 0.5,
+     "points": 5,
+     "input": "gt_score unavailable (needs Analyst key token-info)",
+     "formula": "neutral 0.5 when unknown"
+    },
+    {
+     "key": "survival",
+     "label": "Survival & momentum",
+     "weight": 10,
+     "value": 0.65,
+     "points": 6.5,
+     "input": "age 24 min; price +18% vs first seen",
+     "formula": "half age, half price vs first seen"
+    }
+   ],
+   "inputs": {
+    "priceUsd": 0.0009,
+    "reserveUsd": 21000,
+    "fdvUsd": 84000,
+    "volumeH1": 18000,
+    "uniqueTradersH1": 120,
+    "poolAgeMin": 24,
+    "enrichment": {
+     "mintAuthorityRevoked": true,
+     "freezeAuthorityRevoked": true,
+     "top10SharePct": 36,
+     "holderCount": null,
+     "gtScore": null,
+     "isHoneypot": null,
+     "notes": [
+      "top-10 includes pool/bonding-curve vaults (upper bound)"
+     ]
+    }
+   },
+   "reasons": [
+    "mock reason — dev preview only"
+   ],
+   "overrides": [],
+   "prevHash": "1111111111111111111111111111111111111111111111111111111111111111",
+   "hash": "2222222222222222222222222222222222222222222222222222222222222222",
+   "rechecks": [
+    {
+     "seq": 1,
+     "ts": "2026-12-07T05:09:17.222Z",
+     "horizonH": 1,
+     "priceUsd": 0.0011,
+     "reserveUsd": 25000,
+     "alive": true,
+     "priceChangePctFromCall": 22.2
+    },
+    {
+     "seq": 1,
+     "ts": "2026-12-08T04:09:17.222Z",
+     "horizonH": 24,
+     "priceUsd": 0.0002,
+     "reserveUsd": 300,
+     "alive": false,
+     "priceChangePctFromCall": -77.8
+    }
+   ]
+  }
+ ],
+ "board": [
+  {
+   "pool": "MOCKPOOL3",
+   "token": "MOCKTOKEN3",
+   "symbol": "MOCK-WATCH",
+   "name": "MOCK-WATCH (mock)",
+   "dex": "pump-fun",
+   "ageMin": 95,
+   "score": 72,
+   "call": "WATCH",
+   "reserveUsd": 48000,
+   "fdvUsd": 168000,
+   "volumeH1": 18000,
+   "uniqueTradersH1": 120,
+   "priceUsd": 0.00051,
+   "priceHistory": [
+    {
+     "ts": "2026-12-08T03:34:17.222Z",
+     "priceUsd": 0.0004
+    },
+    {
+     "ts": "2026-12-08T03:54:17.222Z",
+     "priceUsd": 0.00042
+    },
+    {
+     "ts": "2026-12-08T04:14:17.222Z",
+     "priceUsd": 0.00039
+    },
+    {
+     "ts": "2026-12-08T04:34:17.222Z",
+     "priceUsd": 0.00046
+    },
+    {
+     "ts": "2026-12-08T04:54:17.222Z",
+     "priceUsd": 0.00051
+    }
+   ],
+   "imageUrl": null
+  },
+  {
+   "pool": "MOCKPOOL9",
+   "token": "MOCKTOKEN9",
+   "symbol": "MOCK-TRACKING",
+   "name": "MOCK-TRACKING (mock)",
+   "dex": "raydium",
+   "ageMin": 6,
+   "score": null,
+   "call": null,
+   "reserveUsd": 9400,
+   "fdvUsd": 31000,
+   "volumeH1": 3100,
+   "uniqueTradersH1": 41,
+   "priceUsd": 0.00007,
+   "priceHistory": [
+    {
+     "ts": "2026-12-08T05:03:17.222Z",
+     "priceUsd": 0.00006
+    },
+    {
+     "ts": "2026-12-08T05:06:17.222Z",
+     "priceUsd": 0.00007
+    }
+   ],
+   "imageUrl": null
+  }
+ ],
+ "grading": {
+  "watch": {
+   "calls": 1,
+   "graded24h": 0,
+   "alive24hPct": null,
+   "medianChange1hPct": 21.4,
+   "medianChange6hPct": null,
+   "medianChange24hPct": null,
+   "deadOrDown50Pct": null,
+   "moonedPct": null
+  },
+  "avoid": {
+   "calls": 1,
+   "graded24h": 0,
+   "alive24hPct": null,
+   "medianChange1hPct": -72.7,
+   "medianChange6hPct": null,
+   "medianChange24hPct": null,
+   "deadOrDown50Pct": null,
+   "moonedPct": null
+  },
+  "investigate": {
+   "calls": 1,
+   "graded24h": 1,
+   "alive24hPct": 0,
+   "medianChange1hPct": 22.2,
+   "medianChange6hPct": null,
+   "medianChange24hPct": -77.8,
+   "deadOrDown50Pct": 100,
+   "moonedPct": 0
+  }
+ },
+ "agent": {
+  "startedAt": "2026-12-07T03:09:17.222Z",
+  "polls": 1560,
+  "lastPollAt": "2026-12-08T05:09:17.222Z",
+  "version": "0.1.0"
+ }
+}

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Callsheet — Solana long-tail launch calls, graded in public</title>
+<meta name="description" content="A Solana long-tail launch agent that makes timestamped WATCH / INVESTIGATE / AVOID calls on new tokens and grades itself in public, including the losers.">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div id="mock-banner" class="mock-banner" hidden>MOCK DATA — dev preview, not real calls</div>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="30" height="30" fill="none">
+          <rect x="2.5" y="2.5" width="27" height="27" rx="3" stroke="currentColor" stroke-width="2"/>
+          <path d="M7 21.5 12.5 14l4 3.5L24 9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="24" cy="9" r="2.1" fill="currentColor"/>
+          <path d="M7 25.5h18" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" opacity=".55"/>
+        </svg>
+      </div>
+      <div>
+        <h1 class="brand-name">Callsheet</h1>
+        <p class="tagline">Timestamped calls on Solana long-tail launches — graded in public, losers included.</p>
+      </div>
+    </div>
+    <div class="header-meta">
+      <div class="meta-line"><span class="meta-label">Data source</span> <span id="data-source">—</span></div>
+      <div class="meta-line"><span class="meta-label">Snapshot</span> <span id="snapshot-age">loading…</span></div>
+      <div class="meta-line" id="agent-line" hidden><span class="meta-label">Agent</span> <span id="agent-info"></span></div>
+    </div>
+  </div>
+  <nav class="wrap tab-nav" aria-label="Views">
+    <button type="button" class="tab" data-view="board" aria-selected="true">Board</button>
+    <button type="button" class="tab" data-view="log" aria-selected="false">Decision log</button>
+    <button type="button" class="tab" data-view="grading" aria-selected="false">Self-grading</button>
+    <button type="button" class="tab" data-view="watchlist" aria-selected="false">Watchlist</button>
+  </nav>
+</header>
+
+<main class="wrap" id="app" aria-live="polite">
+  <div class="empty-state">
+    <h2>Loading snapshot…</h2>
+    <p>Fetching the agent&rsquo;s latest published snapshot.</p>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <p class="attribution">Powered by CoinGecko API &middot; On-chain data by GeckoTerminal</p>
+    <p class="disclaimer">Not financial advice. Calls are research notes, graded in public.</p>
+    <p class="footer-note">Every call is timestamped when made and hash-chained to the previous one. Misses and dead tokens stay in the stats.</p>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
