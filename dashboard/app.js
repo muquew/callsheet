@@ -15,6 +15,9 @@ var state = {
   detail: null,             // {pool, seq|null, from}
   sortKey: "score", sortDir: -1,
   logFilter: "ALL",
+  logShown: 50,
+  boardFilter: "ALL",
+  boardShown: 40,
   expanded: {},             // seq -> true (decision log)
   funnelOpen: false,
   pins: loadPins(),
@@ -227,6 +230,16 @@ function renderHeader() {
     document.getElementById("agent-info").textContent =
       "v" + (snap.agent.version || "?") + " · " + fmtInt(snap.agent.polls) + " polls";
   } else agentLine.hidden = true;
+  var headLine = document.getElementById("log-head-line");
+  if (headLine) {
+    var latest = calls()[0];
+    if (snap && latest && latest.hash) {
+      headLine.hidden = false;
+      document.getElementById("log-head").textContent =
+        "#" + fmtInt(latest.seq) + " · " + truncHash(latest.hash, 10);
+      document.getElementById("log-head").title = latest.hash;
+    } else headLine.hidden = true;
+  }
   updateAge();
   document.querySelectorAll(".tab").forEach(function (t) {
     var active = t.dataset.view === state.view ||
@@ -288,17 +301,17 @@ function funnelHtml() {
   var gated = f.gatedOut || {};
   var gatedTotal = Object.keys(gated).reduce(function (s, k) { return s + (gated[k] || 0); }, 0);
   var html = '<section aria-label="Triage funnel"><div class="funnel">' +
-    funnelCell(f.seen, "Launches seen", "every new pool polled") +
+    funnelCell(f.seen, "Launches seen", "cumulative since start") +
     '<div class="funnel-arrow" aria-hidden="true">→</div>' +
-    funnelCell(f.tracked, "Tracked", "being watched for a call") +
+    funnelCell(f.tracked, "Currently tracked", "in the funnel right now") +
     '<div class="funnel-arrow" aria-hidden="true">→</div>' +
     '<div class="funnel-cell gated"><div class="funnel-num">' + fmtInt(gatedTotal) + '</div>' +
-    '<div class="funnel-label">Gated out</div><div class="funnel-note">failed at least one gate</div>' +
+    '<div class="funnel-label">Gated out</div><div class="funnel-note">cumulative · failed a gate</div>' +
     '<button type="button" class="funnel-toggle" data-action="funnel" aria-expanded="' + state.funnelOpen + '">' +
     (state.funnelOpen ? "hide reasons ▴" : "why? per-reason ▾") + "</button></div>" +
     '<div class="funnel-arrow" aria-hidden="true">→</div>' +
     '<div class="funnel-cell called"><div class="funnel-num">' + fmtInt(f.called) + '</div>' +
-    '<div class="funnel-label">Called</div><div class="funnel-note">passed every gate, one call each</div></div>' +
+    '<div class="funnel-label">Called</div><div class="funnel-note">cumulative · one call each</div></div>' +
     "</div>";
   if (state.funnelOpen) {
     var keys = Object.keys(GATE_LABELS).concat(
@@ -312,6 +325,9 @@ function funnelHtml() {
     '<p class="gate-desc">No cherry-picking: every pool that passes all gates gets exactly one call, ' +
     "and everything filtered out is counted here with its reason.</p></div></div>";
   }
+  html += '<p class="funnel-foot">Seen, gated-out and called are cumulative since the agent started; ' +
+    "currently tracked is a live count, so the four numbers are not meant to add up. " +
+    "The board below shows the top " + fmtInt(board().length) + " tracked pools by score.</p>";
   return html + "</section>";
 }
 function funnelCell(n, label, note) {
@@ -326,20 +342,70 @@ var SORTS = {
   age: { label: "Age", get: function (b) { return b.ageMin || 0; } },
   traders: { label: "Traders 1h", get: function (b) { return b.uniqueTradersH1 || 0; } }
 };
+
+function proofStripHtml() {
+  var g = (state.snapshot && state.snapshot.grading) || {};
+  var buckets = [g.watch, g.investigate, g.avoid].filter(Boolean);
+  var graded = buckets.reduce(function (s, b) { return s + (b.graded24h || 0); }, 0);
+  var totalCalls = (state.snapshot.funnel && state.snapshot.funnel.called) || 0;
+  if (!graded || !totalCalls) return "";
+  var weighted = function (key) {
+    var n = 0, d = 0;
+    buckets.forEach(function (b) {
+      if (isNum(b[key]) && b.graded24h) { n += b[key] * b.graded24h; d += b.graded24h; }
+    });
+    return d ? n / d : null;
+  };
+  var alive = weighted("alive24hPct"), dead = weighted("deadOrDown50Pct");
+  var avoid = g.avoid || {};
+  var cell = function (num, label, cls) {
+    return '<div class="proof-cell"><div class="proof-num ' + (cls || "") + '">' + num +
+      '</div><div class="proof-label">' + label + "</div></div>";
+  };
+  return '<section class="proof" aria-label="Track record so far">' +
+    '<div class="proof-head"><span class="eyebrow">The record so far — losses included</span>' +
+    '<button type="button" class="proof-link" data-goto="grading">full self-grading →</button></div>' +
+    '<div class="proof-grid">' +
+    cell(fmtInt(totalCalls), "hash-chained calls, timestamped when made") +
+    cell(fmtInt(graded), "calls graded at +24h (n shown everywhere)") +
+    cell(isNum(alive) ? alive.toFixed(1) + "%" : "—", "still alive at 24h — the rest died", "neg") +
+    cell(isNum(dead) ? dead.toFixed(1) + "%" : "—", "dead or down ≥50% at 24h", "neg") +
+    cell(isNum(avoid.moonedPct) ? avoid.moonedPct.toFixed(1) + "%" : "—",
+      "of AVOID calls mooned anyway — published as misses (n=" + fmtInt(avoid.graded24h || 0) + ")", "pos") +
+    "</div></section>";
+}
 function boardView() {
-  var rows = board().slice().sort(function (a, b) {
+  var allRows = board();
+  var boardCounts = { ALL: allRows.length, WATCH: 0, INVESTIGATE: 0, AVOID: 0, TRACKING: 0 };
+  allRows.forEach(function (b) {
+    if (b.call && boardCounts[b.call] != null) boardCounts[b.call]++;
+    else boardCounts.TRACKING++;
+  });
+  var rows = allRows.filter(function (b) {
+    return state.boardFilter === "ALL" ||
+      (state.boardFilter === "TRACKING" ? !b.call : b.call === state.boardFilter);
+  }).sort(function (a, b) {
     return (SORTS[state.sortKey].get(a) - SORTS[state.sortKey].get(b)) * state.sortDir;
   });
+  var totalRows = rows.length;
+  rows = rows.slice(0, state.boardShown);
   var head = function (key, label, cls) {
     var sorted = state.sortKey === key;
     return '<button type="button" class="' + (cls || "") + (sorted ? " sorted" : "") + '" data-sort="' + key +
       '" aria-label="Sort by ' + label + '">' + label + (sorted ? (state.sortDir === -1 ? " ↓" : " ↑") : "") + "</button>";
   };
   var html = '<div class="view-head"><h2 class="view-title">Launch board</h2></div>' +
-    '<p class="view-sub">New Solana pools the agent is tracking right now, plus its most recent calls. ' +
-    "A call is only made once a launch passes every funnel gate — until then it shows as tracking.</p>" +
+    '<p class="view-sub">The highest-scored Solana pools the agent is tracking, with the call it made on each. ' +
+    "A call is only made once a launch passes every funnel gate — until then it shows as tracking. " +
+    "The full record, including every loser, is in the decision log and self-grading tabs.</p>" +
+    proofStripHtml() +
     funnelHtml() +
-    '<div class="toolbar"><span class="eyebrow">' + rows.length + " tracked / recently called</span>" +
+    '<div class="toolbar"><div class="chips" role="group" aria-label="Filter board by call type">' +
+    ["ALL", "WATCH", "INVESTIGATE", "AVOID", "TRACKING"].map(function (f) {
+      return '<button type="button" class="chip" data-board-filter="' + f + '" aria-pressed="' +
+        (state.boardFilter === f) + '">' + (f === "ALL" ? "All" : f === "TRACKING" ? "Tracking" : f) +
+        '<span class="count">' + boardCounts[f] + "</span></button>";
+    }).join("") + "</div>" +
     '<label class="sort-ctl">Sort <select id="sort-select" aria-label="Sort board by">' +
     Object.keys(SORTS).map(function (k) {
       return '<option value="' + k + '"' + (state.sortKey === k ? " selected" : "") + ">" + SORTS[k].label + "</option>";
@@ -347,9 +413,14 @@ function boardView() {
     (state.sortDir === -1 ? "desc ↓" : "asc ↑") + "</button></label></div>";
 
   if (!rows.length) {
-    return html + '<div class="empty-state"><h2>Nothing on the board yet</h2>' +
-      "<p>The agent has not tracked any launches in this snapshot. New pools appear here as it polls; " +
-      "calls appear only after a launch passes every gate.</p></div>";
+    return html + '<div class="empty-state"><h2>' +
+      (allRows.length ? "No " + esc(state.boardFilter) + " pools in the top " + allRows.length
+                      : "Nothing on the board yet") + "</h2>" +
+      "<p>" + (allRows.length
+        ? "The board shows the top-scored tracked pools; none of them is " + esc(state.boardFilter) +
+          " right now. The decision log holds every call ever made."
+        : "The agent has not tracked any launches in this snapshot. New pools appear here as it polls; " +
+          "calls appear only after a launch passes every gate.") + "</p></div>";
   }
   html += '<div class="board" role="table" aria-label="Tracked launches"><div class="board-head" role="row">' +
     '<span class="h-static">Token</span><span class="h-static">DEX</span>' +
@@ -381,7 +452,12 @@ function boardView() {
       '<span class="dex-tag">' + esc(b.dex || "—") + "</span></div>" +
       '<div class="pin-cell">' + pinBtn(b) + "</div></div>";
   }).join("");
-  return html + "</div>";
+  html += "</div>";
+  if (totalRows > rows.length) {
+    html += '<div class="show-more"><span class="muted">Showing ' + rows.length + " of " + totalRows +
+      ' pools</span><button type="button" class="btn secondary" data-action="board-more">Show more</button></div>';
+  }
+  return html;
 }
 
 /* ---------- token detail ---------- */
@@ -534,11 +610,17 @@ function kv(k, v) {
 /* ---------- decision log ---------- */
 function logView() {
   var all = calls();
+  var totalCalled = (state.snapshot.funnel && state.snapshot.funnel.called) || all.length;
   var counts = { ALL: all.length, WATCH: 0, INVESTIGATE: 0, AVOID: 0 };
   all.forEach(function (c) { if (counts[c.call] != null) counts[c.call]++; });
   var html = '<div class="view-head"><h2 class="view-title">Decision log</h2></div>' +
-    '<p class="view-sub">Append-only and hash-chained: every call the agent has made, timestamped when made, ' +
-    "with its scoring arithmetic. Entries are never edited — outcomes are appended as rechecks.</p>" +
+    '<p class="view-sub">Append-only and hash-chained: every call is timestamped when made, with its ' +
+    "scoring arithmetic. Entries are never edited — outcomes are appended as rechecks. " +
+    (totalCalled > all.length
+      ? "This page shows the latest " + fmtInt(all.length) + " of " + fmtInt(totalCalled) +
+        " calls; the complete log is <code>data/decisions.jsonl</code> in the repo, verifiable with " +
+        "<code>npm run verify-log</code>."
+      : "") + "</p>" +
     '<div class="toolbar"><div class="chips" role="group" aria-label="Filter by call type">' +
     ["ALL", "WATCH", "INVESTIGATE", "AVOID"].map(function (f) {
       return '<button type="button" class="chip" data-filter="' + f + '" aria-pressed="' +
@@ -546,16 +628,19 @@ function logView() {
         '<span class="count">' + counts[f] + "</span></button>";
     }).join("") + '</div><span class="eyebrow">newest first</span></div>';
 
-  var rows = all.filter(function (c) { return state.logFilter === "ALL" || c.call === state.logFilter; });
+  var filtered = all.filter(function (c) { return state.logFilter === "ALL" || c.call === state.logFilter; });
+  var rows = filtered.slice(0, state.logShown);
   if (!all.length) {
     return html + '<div class="empty-state"><h2>No calls yet</h2>' +
       "<p>No calls yet — the agent only logs a call when a launch passes every funnel gate. " +
       "The funnel counters on the board show what it has seen and filtered out in the meantime.</p></div>";
   }
-  if (!rows.length) {
-    return html + '<div class="empty-state"><h2>No ' + esc(state.logFilter) + " calls yet</h2>" +
+  if (!filtered.length) {
+    return html + '<div class="empty-state"><h2>No ' + esc(state.logFilter) + " calls in the latest " +
+      fmtInt(all.length) + "</h2>" +
       "<p>The agent has made " + all.length + " call" + (all.length === 1 ? "" : "s") +
-      " so far, none of them " + esc(state.logFilter) + ".</p></div>";
+      " calls in this window, none of them " + esc(state.logFilter) +
+      ". Older calls are in the full log file.</p></div>";
   }
   html += '<div class="log-list">' + rows.map(function (c) {
     var open = !!state.expanded[c.seq];
@@ -597,6 +682,11 @@ function logView() {
     }
     return row + "</div>";
   }).join("") + "</div>";
+  if (filtered.length > rows.length) {
+    html += '<div class="show-more"><span class="muted">Showing ' + rows.length + " of " +
+      filtered.length + ' calls in this window</span>' +
+      '<button type="button" class="btn secondary" data-action="log-more">Show 100 more</button></div>';
+  }
   return html;
 }
 
@@ -621,12 +711,16 @@ function gradeCard(key, title, bucket) {
     : "Mooned (≥ +200% at 24h)";
   return '<section class="grade-card ' + key + '"><div class="grade-head">' + badge(title) +
     '<span class="grade-sample">' + fmtInt(b.calls || 0) + " calls · n=" + fmtInt(graded) + " graded @24h</span></div>" +
-    metric("Alive at 24h", b.alive24hPct) +
-    '<div class="median-row">' + median("Median +1h", b.medianChange1hPct) +
-    median("Median +6h", b.medianChange6hPct) + median("Median +24h", b.medianChange24hPct) + "</div>" +
+    metric("Alive at 24h (reserve ≥ $500, not down ≥90%)", b.alive24hPct) +
     metric(key === "avoid" ? "Correct avoids — dead or down ≥50% at 24h" : "Dead or down ≥50% at 24h",
       b.deadOrDown50Pct) +
     metric(moonLabel, b.moonedPct) +
+    '<div class="median-row">' + median("Median price +1h", b.medianChange1hPct) +
+    median("Median +6h", b.medianChange6hPct) + median("Median +24h", b.medianChange24hPct) + "</div>" +
+    '<p class="median-note">Nominal price only — a drained pool can quote a high price nobody can exit at. ' +
+    "That is why “alive” above, not price, is the headline.</p>" +
+    (graded > 0 && graded < 30
+      ? '<p class="small-n">Small sample (n=' + fmtInt(graded) + ') — read as anecdote, not track record.</p>' : "") +
     (graded === 0
       ? '<p class="faint" style="font-size:12.5px;margin:10px 0 0">Percentages appear only once calls have ' +
         "actually reached their 24h recheck — a 0% here would be a measurement that was never made.</p>" : "") +
@@ -637,6 +731,12 @@ function gradingView() {
   return '<div class="view-head"><h2 class="view-title">Self-grading</h2></div>' +
     '<p class="view-sub">How the agent&rsquo;s own calls actually turned out, by call type. ' +
     "Sample sizes are always shown; misses are shown, not hidden.</p>" +
+    '<section class="panel paradox"><h3>Why can the median price be up while almost everything is dead?</h3>' +
+    "<p>Because in the long tail, liquidity usually leaves before price admits it. A pool can be drained to " +
+    "a few cents of reserve while its last quoted price is still above the call price — a number nobody " +
+    "can actually sell at. Callsheet grades that as <strong>dead</strong>, not as a win: alive at 24h " +
+    "requires at least $500 of reserve left and a price not down 90% or more. The medians below are " +
+    "published anyway, labelled nominal, so nothing is hidden — but survival is the honest headline.</p></section>" +
     '<div class="grade-grid">' +
     gradeCard("watch", "WATCH", g.watch) +
     gradeCard("investigate", "INVESTIGATE", g.investigate) +
@@ -650,9 +750,8 @@ function gradingView() {
     "becoming unpriceable — that is precisely the outcome the grading exists to count. Medians are used instead " +
     "of means so one moonshot cannot launder a bucket of losers, and AVOID calls that mooned anyway are " +
     "published as misses.</p>" +
-    "<p>Until a bucket has calls that have reached their 24h recheck, it shows &ldquo;not enough graded calls " +
-    "yet&rdquo; rather than a percentage. Small samples are labelled with their n — read early numbers as " +
-    "anecdotes, not track record.</p></section>";
+    "<p>Percentages are only shown for buckets with calls that have reached their 24h recheck, and every " +
+    "bucket carries its n. Small samples are flagged as anecdotes, not track record.</p></section>";
 }
 
 /* ---------- watchlist ---------- */
@@ -797,7 +896,11 @@ document.addEventListener("click", function (e) {
     render(true); return;
   }
   var filter = e.target.closest("[data-filter]");
-  if (filter) { state.logFilter = filter.dataset.filter; render(true); return; }
+  if (filter) { state.logFilter = filter.dataset.filter; state.logShown = 50; render(true); return; }
+  var boardFilter = e.target.closest("[data-board-filter]");
+  if (boardFilter) { state.boardFilter = boardFilter.dataset.boardFilter; state.boardShown = 40; render(true); return; }
+  var gotoBtn = e.target.closest("[data-goto]");
+  if (gotoBtn) { go(gotoBtn.dataset.goto); return; }
 
   var expand = e.target.closest("[data-expand]");
   if (expand) {
@@ -809,6 +912,8 @@ document.addEventListener("click", function (e) {
   if (action) {
     var a = action.dataset.action;
     if (a === "funnel") { state.funnelOpen = !state.funnelOpen; render(true); }
+    else if (a === "log-more") { state.logShown += 100; render(true); }
+    else if (a === "board-more") { state.boardShown += 40; render(true); }
     else if (a === "sort-dir") { state.sortDir *= -1; render(true); }
     else if (a === "back") go(state.detail && state.detail.from ? state.detail.from : "board");
     else if (a === "wallet-connect") connectWallet();
