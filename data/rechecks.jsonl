@@ -6006,3 +6006,13 @@
 {"seq":2122,"ts":"2026-12-11T17:11:21.232Z","horizonH":6,"priceUsd":0.000010878852387505438,"reserveUsd":0.000048497012880347,"alive":false,"priceChangePctFromCall":-26.5}
 {"seq":2248,"ts":"2026-12-11T17:11:27.693Z","horizonH":1,"priceUsd":0.00007360523382301286,"reserveUsd":21343.7877,"alive":true,"priceChangePctFromCall":-11.5}
 {"seq":2123,"ts":"2026-12-11T17:12:21.027Z","horizonH":6,"priceUsd":1.9871017011631554e-7,"reserveUsd":25610.088,"alive":true,"priceChangePctFromCall":0}
+{"seq":2249,"ts":"2026-12-11T17:18:59.811Z","horizonH":1,"priceUsd":0.00005373979386045789,"reserveUsd":0.0057,"alive":false,"priceChangePctFromCall":36}
+{"seq":2250,"ts":"2026-12-11T17:20:46.609Z","horizonH":1,"priceUsd":0.000001924593963868666,"reserveUsd":2114.7763,"alive":true,"priceChangePctFromCall":-82.3}
+{"seq":2124,"ts":"2026-12-11T17:22:07.640Z","horizonH":6,"priceUsd":0.0000012130844263757609,"reserveUsd":1242.112,"alive":false,"priceChangePctFromCall":-95.8}
+{"seq":2125,"ts":"2026-12-11T17:22:13.969Z","horizonH":6,"priceUsd":0.00001260245684502418,"reserveUsd":0.001727802045,"alive":false,"priceChangePctFromCall":-59.4}
+{"seq":2251,"ts":"2026-12-11T17:22:20.532Z","horizonH":1,"priceUsd":0.00008143237356612705,"reserveUsd":120970.764,"alive":true,"priceChangePctFromCall":58.1}
+{"seq":1638,"ts":"2026-12-11T17:23:06.348Z","horizonH":24,"priceUsd":0.002657469004599785,"reserveUsd":0.00158668746430913,"alive":false,"priceChangePctFromCall":-78.6}
+{"seq":1639,"ts":"2026-12-11T17:30:08.918Z","horizonH":24,"priceUsd":0.000268335069005112,"reserveUsd":0.1027,"alive":false,"priceChangePctFromCall":76.1}
+{"seq":2252,"ts":"2026-12-11T17:31:06.322Z","horizonH":1,"priceUsd":0.00007000738229815214,"reserveUsd":0.00171684090794157,"alive":false,"priceChangePctFromCall":65.5}
+{"seq":1640,"ts":"2026-12-11T17:32:54.622Z","horizonH":24,"priceUsd":0.00040216379730451953,"reserveUsd":0.0114,"alive":false,"priceChangePctFromCall":247.1}
+{"seq":1641,"ts":"2026-12-11T17:33:01.402Z","horizonH":24,"priceUsd":9.783364630963929e-8,"reserveUsd":0.0057,"alive":false,"priceChangePctFromCall":-99.7}
