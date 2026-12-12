@@ -6595,3 +6595,6 @@
 {"seq":1874,"ts":"2026-12-12T03:11:13.395Z","horizonH":24,"priceUsd":0.000009556474558620512,"reserveUsd":9641.5612,"alive":true,"priceChangePctFromCall":-14.2}
 {"seq":2320,"ts":"2026-12-12T03:12:00.288Z","horizonH":6,"priceUsd":0.000008267249501658895,"reserveUsd":0.0000232864526645,"alive":false,"priceChangePctFromCall":-50.2}
 {"seq":2403,"ts":"2026-12-12T03:12:06.795Z","horizonH":1,"priceUsd":0.000020807624534935336,"reserveUsd":9442.3856,"alive":true,"priceChangePctFromCall":228.7}
+{"seq":2321,"ts":"2026-12-12T03:19:08.789Z","horizonH":6,"priceUsd":0.00012196209364943697,"reserveUsd":0.0058,"alive":false,"priceChangePctFromCall":0}
+{"seq":1875,"ts":"2026-12-12T03:22:48.218Z","horizonH":24,"priceUsd":1.6347213717030867e-7,"reserveUsd":0.3743,"alive":false,"priceChangePctFromCall":-99.2}
+{"seq":1876,"ts":"2026-12-12T03:25:29.645Z","horizonH":24,"priceUsd":2.548037771456004e-8,"reserveUsd":0.0518,"alive":false,"priceChangePctFromCall":-100}
